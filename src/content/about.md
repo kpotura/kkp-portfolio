@@ -11,20 +11,20 @@ heading: I’m a designer who became a leader without wanting to stop designing.
 photos:
   - src: /photos/team.jpg
     alt: Kelley smiling in an office selfie with three teammates
-    caption:
+    caption: In-person collab with Nick, (me), Jennifer and Patrick
   - src: /photos/playroom.jpg
     alt: A sunlit kids' play corner with a small table, chairs and play kitchen
-    caption:
+    caption: 'The "Bright Space" design for Colorado Coalition for the Homeless'
   - src: /photos/kelley.jpg
     alt: Kelley in sunglasses and a cap, hand on hip, in front of a graffiti wall
-    caption:
+    caption: Exploring Lucca, Italy
   - src: /photos/mountains.jpg
     alt: Sunset over forested mountains from a balcony
     position: top
-    caption:
+    caption: From the mountains (our Airbnb)
   - src: /photos/bike-gear.jpg
     alt: Cycling jerseys, shoes and bags laid out for a bike trip
-    caption:
+    caption: Luggage for a 5 day ride across Norway!
 ---
 
 I’ve led designers across enterprise products, consumer experiences,
