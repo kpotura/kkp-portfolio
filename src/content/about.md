@@ -17,7 +17,7 @@ photos:
     caption: 'The "Bright Space" design for Colorado Coalition for the Homeless'
   - src: /photos/kelley.jpg
     alt: Kelley in sunglasses and a cap, hand on hip, in front of a graffiti wall
-    caption: Off the clock - Lucca, Italy
+    caption: Exploring Lucca, Italy
   - src: /photos/mountains.jpg
     alt: Sunset over forested mountains from a balcony
     position: top
