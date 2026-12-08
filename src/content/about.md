@@ -11,20 +11,20 @@ heading: I’m a designer who became a leader without wanting to stop designing.
 photos:
   - src: /photos/team.jpg
     alt: Kelley smiling in an office selfie with three teammates
-    caption:
+    caption: The team that makes the hard days fun
   - src: /photos/playroom.jpg
     alt: A sunlit kids' play corner with a small table, chairs and play kitchen
-    caption:
+    caption: A corner built for the smallest users
   - src: /photos/kelley.jpg
     alt: Kelley in sunglasses and a cap, hand on hip, in front of a graffiti wall
-    caption:
+    caption: Me, off the clock
   - src: /photos/mountains.jpg
     alt: Sunset over forested mountains from a balcony
     position: top
-    caption:
+    caption: Mountain sunsets, my favorite reset
   - src: /photos/bike-gear.jpg
     alt: Cycling jerseys, shoes and bags laid out for a bike trip
-    caption:
+    caption: Packed and ready for the next ride
 ---
 
 I’ve led designers across enterprise products, consumer experiences,
