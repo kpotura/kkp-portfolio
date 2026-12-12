@@ -1,14 +1,13 @@
 ---
 category: Design systems
-title: Building the system before the rebrand
+title: Aligning teams on default styles
 # The "View details" button is hidden. Remove the # below to show it again.
 # link: login.html
 highlights:
-  - Shared design tokens
-  - Designer + engineer contribution model
-  - Faster front-end implementation
+  - Cost analysis
+  - Design strategy
+  - Governance plan
 ---
 
-Partnered with designers and engineers to publish shared tokens,
-patterns, and reusable components before dedicated funding existed,
-creating a practical foundation for modernization and a future rebrand.
+Creating and validating a default style system, giving 40 development
+teams a shared foundation for a global rebrand.
