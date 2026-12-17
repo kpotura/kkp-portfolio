@@ -93,12 +93,11 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 /* Backgrounds and no-pin marks, so browser extensions do not put a Save button on the print layouts. */
 .page i{display:block;aspect-ratio:720/922;background:url(/little-lists/skier/little-skiers-thumbnail.webp) 0 0/100% 100%}
 /* Enlarged list: always fits the window. The controls sit beside it on wide screens and above it on narrow ones. */
-#large{--bar:72px;--foot:44px;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fdfdfd;overflow:hidden}
+#large{--bar:72px;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fdfdfd;overflow:hidden}
 #large[open]{animation:grow .22s ease-out}
 @keyframes grow{from{opacity:0;transform:scale(.94)}}
-.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding-top:var(--bar)}
-.stage p{display:grid;place-items:center;flex:none;height:var(--foot);margin:0;color:var(--muted)}
-.board{position:relative;flex:none;width:min(100vw,(100vh - var(--bar) - var(--foot))*1108/1419);width:min(100vw,(100dvh - var(--bar) - var(--foot))*1108/1419);aspect-ratio:1108/1419}
+.stage{display:grid;place-items:center;height:100%;padding-top:var(--bar)}
+.board{position:relative;flex:none;width:min(100vw,(100vh - var(--bar))*1108/1419);width:min(100vw,(100dvh - var(--bar))*1108/1419);aspect-ratio:1108/1419}
 @media (min-aspect-ratio:5/4){#large{--bar:0px}}
 .board img{background:url(/little-lists/skier/little-skiers-thumbnail.webp) 0 0/100% 100%}
 .board button{position:absolute;min-height:0;padding:0;border:0;border-radius:8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -108,6 +107,8 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 .marks .on{opacity:.88;stroke-dashoffset:0;transition:stroke-dashoffset .24s ease-out}
 @media (prefers-reduced-motion:reduce){.marks path,.marks .on{transition:none}}
 #clear{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));background:#fff}
+#hint-large{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(20px,env(safe-area-inset-left));display:flex;align-items:center;min-height:48px;max-width:calc((100vw - 100dvh*1108/1419)/2 - 32px);margin:0;line-height:1.35;color:var(--muted)}
+@media not all and (min-aspect-ratio:5/4){#hint-large{max-width:calc(100vw - 92px)}}
 #shrink{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:48px;padding:0;justify-content:center;background:var(--ink);border:0;color:#fff;box-shadow:0 4px 14px rgba(36,30,23,.25)}
 .tapped #shrink{outline:none}
 @media (prefers-reduced-motion:reduce){#large[open]{animation:none}}
@@ -224,8 +225,8 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
       <button type="button" role="checkbox" aria-checked="false" aria-label="Brush teeth" data-item="teeth" style="left:63.72%;top:83.51%;width:14.08%;height:13.18%"></button>
       <button type="button" role="checkbox" aria-checked="false" aria-label="Toots" data-item="toots" style="left:79.24%;top:83.51%;width:16.25%;height:13.18%"></button>
     </div>
-    <p>Check items off as you pack</p>
   </div>
+  <p id="hint-large">Check items off as you pack</p>
   <button id="clear" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9.5L4 14.5a2 2 0 0 1 0-2.8l7.2-7.2a2 2 0 0 1 2.8 0l5.5 5.5a2 2 0 0 1 0 2.8L12.5 20M8 7.8l8.5 8.5"/></svg>Clear all</button>
   <button id="shrink" type="button" aria-label="Close the enlarged list" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </dialog>
@@ -318,7 +319,7 @@ function showChecks(){
     drawings.forEach(d => d.children[i].classList.toggle("on", on)); // the main picture and the large one
   });
   $("clear").hidden = $("clear-here").hidden = !checked.size;
-  $("hint").hidden = !!checked.size;
+  $("hint").hidden = $("hint-large").hidden = !!checked.size;
 }
 function saveChecks(){
   document.cookie = `skier_checks=${[...checked].join(".")}; path=/little-lists/skier; max-age=${checked.size ? 31536000 : 0}; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
