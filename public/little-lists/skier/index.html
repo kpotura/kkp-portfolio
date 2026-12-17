@@ -27,6 +27,14 @@ h1{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(2.2rem,8
 .thumb{display:block;width:min(100%,380px);margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:0 16px 50px rgba(36,30,23,.08)}
 img{display:block;width:100%;height:auto}
 .thumb img{border-radius:12px}
+.thumb{position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.sheet{position:relative}
+.thumb .marks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#18a545;stroke-linecap:round;stroke-linejoin:round;mix-blend-mode:multiply}
+.marks path{opacity:0;stroke-dasharray:1 2;stroke-dashoffset:1;transition:opacity .15s}
+.checked .marks path{opacity:.88;stroke-dashoffset:0;transition:opacity .01s calc(var(--i)*45ms),stroke-dashoffset .22s ease-out calc(var(--i)*45ms)}
+/* For keyboards and screen readers; taps land on the picture, so it can still be pressed and held to save. */
+#check{position:absolute;inset:0;min-height:0;padding:0;border:0;border-radius:24px;background:none;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.marks path,.checked .marks path{transition:none}}
 .actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:24px 0 48px}
 .likes{display:flex;align-items:center}
 .buttons{position:relative;display:flex;gap:8px}
@@ -77,9 +85,10 @@ body{overflow-x:clip}
 <main>
   <h1>Little Skiers Packing List</h1>
   <p class="tagline">Because skiing’s fun once you get there.</p>
-  <a class="thumb" href="/little-lists/skier/little-skiers-packing-list.png" aria-label="Open the full-size packing list">
-    <img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt="Illustrated ski packing list for kids. Pack it up: helmet, goggles, mask, chapstick, jacket, pass, gloves, pants, boots, skis or board, water, snacks. Put it on: base layers, underwear, socks, quarter-zip fleece, sunscreen, hat, mittens. Before we go: breakfast, boots, teeth, toots.">
-  </a>
+  <div class="thumb" id="list">
+    <div class="sheet"><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt="Illustrated ski packing list for kids. Pack it up: helmet, goggles, mask, chapstick, jacket, pass, gloves, pants, boots, skis or board, water, snacks. Put it on: base layers, underwear, socks, quarter-zip fleece, sunscreen, hat, mittens. Before we go: breakfast, boots, teeth, toots."><svg class="marks" viewBox="0 0 1108 1419" aria-hidden="true"><path style="--i:0" pathLength="1" stroke-width="8.5" d="M660 321Q665 327 671 335Q676 320 684 308T694 295"/><path style="--i:1" pathLength="1" stroke-width="8.5" d="M660 372Q665 377 671 384Q676 370 684 358T692 349"/><path style="--i:2" pathLength="1" stroke-width="8.5" d="M661 421Q665 429 671 438Q676 422 684 410T695 397"/><path style="--i:3" pathLength="1" stroke-width="8.5" d="M418 442Q425 448 429 455Q436 441 443 429T452 418"/><path style="--i:4" pathLength="1" stroke-width="8.5" d="M681 494Q686 499 691 507Q697 492 705 480T716 469"/><path style="--i:5" pathLength="1" stroke-width="8.5" d="M680 542Q686 546 692 555Q697 539 705 527T714 514"/><path style="--i:6" pathLength="1" stroke-width="8.5" d="M905 439Q911 447 917 455Q922 440 931 428T939 420"/><path style="--i:7" pathLength="1" stroke-width="8.5" d="M698 613Q702 621 706 630Q713 614 721 602T733 590"/><path style="--i:8" pathLength="1" stroke-width="8.5" d="M342 645Q349 650 355 657Q360 643 367 631T377 623"/><path style="--i:9" pathLength="1" stroke-width="8.5" d="M687 676Q691 684 695 691Q702 677 709 665T721 652"/><path style="--i:10" pathLength="1" stroke-width="8.5" d="M909 691Q914 697 918 706Q925 690 932 678T944 665"/><path style="--i:11" pathLength="1" stroke-width="8.5" d="M691 726Q696 733 701 742Q707 726 716 714T724 705"/><path style="--i:12" pathLength="1" stroke-width="11.5" d="M330 916Q340 926 349 939Q358 915 369 896T391 875"/><path style="--i:13" pathLength="1" stroke-width="11.5" d="M331 1030Q340 1038 348 1050Q358 1027 369 1008T383 991"/><path style="--i:14" pathLength="1" stroke-width="11.5" d="M460 904Q469 913 477 926Q487 902 501 883T515 866"/><path style="--i:15" pathLength="1" stroke-width="11.5" d="M579 961Q584 973 591 988Q602 962 616 943T629 922"/><path style="--i:16" pathLength="1" stroke-width="11.5" d="M725 986Q731 993 738 1008Q749 982 763 963T778 944"/><path style="--i:17" pathLength="1" stroke-width="11.5" d="M850 952Q860 965 870 977Q878 954 891 935T905 920"/><path style="--i:18" pathLength="1" stroke-width="11.5" d="M977 893Q984 904 991 918Q1002 893 1013 874T1028 857"/><path style="--i:19" pathLength="1" stroke-width="11.5" d="M978 1002Q984 1011 991 1026Q1002 1000 1014 981T1027 961"/><path style="--i:20" pathLength="1" stroke-width="11.5" d="M353 1278Q361 1290 368 1302Q379 1279 392 1260T405 1241"/><path style="--i:21" pathLength="1" stroke-width="11.5" d="M566 1273Q571 1280 580 1294Q589 1269 602 1250T615 1228"/><path style="--i:22" pathLength="1" stroke-width="11.5" d="M762 1273Q773 1280 782 1295Q791 1269 802 1250T821 1232"/><path style="--i:23" pathLength="1" stroke-width="11.5" d="M912 1265Q918 1276 928 1287Q936 1265 949 1246T966 1232"/></svg></div>
+    <button id="check" type="button" aria-pressed="false" aria-label="Check off everything on the list"></button>
+  </div>
   <div class="actions">
     <div class="likes">
     <button id="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.1-8.5 11.2-8.5 11.2Z"/></svg></button>
@@ -164,6 +173,9 @@ $("like").addEventListener("click", () => {
   liked = !liked; count = Math.max(0, count + (liked ? 1 : -1)); draw();
   store.set(KEY, liked ? "1" : "");
   sync(liked ? "like" : "unlike");
+});
+$("list").addEventListener("click", () => {
+  $("check").setAttribute("aria-pressed", $("list").classList.toggle("checked"));
 });
 const link = location.href.split(/[?#]/)[0];
 const message = "Little Skiers Packing List: " + link;
