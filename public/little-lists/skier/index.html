@@ -123,41 +123,47 @@ body{overflow-x:clip}
 </main>
 <footer class="site-footer"><a class="brand" href="/" aria-label="Kelley Poturalski, home">KP</a></footer>
 <script>
-// Address of the shared like counter. While this is empty, each visitor sees only their own like.
-// GET returns {"count": n}. POST {"action": "like" | "unlike"} returns the new {"count": n}.
-const LIKES_ENDPOINT = "";
-const KEY = "little-lists:skier:liked";
+// Shared like counter (api/likes.js). If it can't be reached, the heart still works
+// and shows this visitor's own like; it is sent again on their next visit.
+const LIKES_ENDPOINT = "/api/likes?list=skier";
+const KEY = "little-lists:skier:liked", ID_KEY = "little-lists:visitor";
 const $ = id => document.getElementById(id);
 const store = {
-  get(){ try { return localStorage.getItem(KEY) === "1"; } catch { return false; } },
-  set(v){ try { v ? localStorage.setItem(KEY, "1") : localStorage.removeItem(KEY); } catch {} }
+  get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v){ try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} }
 };
-let liked = store.get(), count = liked ? 1 : 0;
+function newId(){
+  const h = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
+  return h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+}
+let visitor = store.get(ID_KEY);
+let liked = store.get(KEY) === "1", count = liked ? 1 : 0, taps = 0, queue = Promise.resolve();
 function draw(){
   $("like").setAttribute("aria-pressed", liked);
-  $("count").textContent = count + (count === 1 ? " like" : " likes");
+  $("count").textContent = count.toLocaleString() + (count === 1 ? " like" : " likes");
 }
-async function call(options){
-  const r = await fetch(LIKES_ENDPOINT, options);
-  if (!r.ok) throw new Error(r.status);
-  count = Number((await r.json()).count) || 0;
+// One request at a time, in tap order; an answer is shown only if no newer tap has happened.
+function sync(action){
+  const tap = taps;
+  if (action && !visitor) store.set(ID_KEY, visitor = newId());
+  const options = action ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({action, id:visitor})} : undefined;
+  queue = queue.then(async () => {
+    const r = await fetch(LIKES_ENDPOINT, options);
+    if (!r.ok) return;
+    const total = (await r.json()).count;
+    if (tap === taps && Number.isInteger(total)) { count = total; draw(); }
+  }).catch(() => {});
 }
 draw();
-if (LIKES_ENDPOINT) call().then(draw).catch(() => {});
-$("like").addEventListener("click", async () => {
+sync(liked ? "like" : null);
+$("like").addEventListener("click", () => {
   $("like").classList.remove("bounce");
   void $("like").offsetWidth; // restart the bounce on quick repeat taps
   $("like").classList.add("bounce");
-  const before = [liked, count];
+  taps++;
   liked = !liked; count = Math.max(0, count + (liked ? 1 : -1)); draw();
-  if (LIKES_ENDPOINT) {
-    $("like").disabled = true;
-    try {
-      await call({method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({action: liked ? "like" : "unlike"})});
-    } catch { [liked, count] = before; }
-    $("like").disabled = false; draw();
-  }
-  store.set(liked);
+  store.set(KEY, liked ? "1" : "");
+  sync(liked ? "like" : "unlike");
 });
 const link = location.href.split(/[?#]/)[0];
 const message = "Little Skiers Packing List: " + link;

@@ -59,6 +59,10 @@ npm run build     # production build into dist/
   tokens. Tailwind only loads on this page, so the portfolio is untouched.
   Add more shadcn components with `npx shadcn@latest add <name>`.
 - `public/` is served as-is: `styles.css` (shared by every page) and photos.
+- `public/little-lists/skier/` is the Little Skiers packing list page.
+- `api/likes.js` counts its likes across all visitors. It needs the Upstash
+  Redis integration connected under the Vercel project's Storage tab; until
+  then each visitor sees only their own like.
 
 ## Still to do
 
