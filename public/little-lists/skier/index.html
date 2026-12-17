@@ -28,10 +28,7 @@ h1{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(2.2rem,8
 .thumb{display:block;width:min(100%,380px);margin:0 auto;padding:16px}
 img{display:block;width:100%;height:auto}
 .thumb img{mix-blend-mode:multiply}
-.thumb{position:relative;cursor:zoom-in;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-/* For keyboards and screen readers; taps land on the picture, so it can still be pressed and held to save. */
-#zoom{position:absolute;inset:0;min-height:0;padding:0;border:0;border-radius:4px;background:none;pointer-events:none}
-.actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:24px 0 48px}
+.actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:6px 0 48px}
 .likes{display:flex;align-items:center}
 .buttons{position:relative;display:flex;gap:8px}
 button,.menu a{font:inherit;font-weight:700;color:inherit;cursor:pointer}
@@ -56,8 +53,8 @@ button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;s
 .menu a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;text-decoration:none}
 .menu a:hover{background:var(--bg)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-body{overflow-x:clip}
-.stack{isolation:isolate;display:grid;width:min(100%,380px);margin:0 auto;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:clip}
+.stack{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);width:min(100%,380px);margin:0 auto;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .stack .polaroid{grid-area:1/1;transition:transform .45s cubic-bezier(.3,.8,.4,1)}
 .polaroid[data-pos="0"]{z-index:4}
 .polaroid[data-pos="1"]{z-index:3;transform:rotate(2.5deg)}
@@ -86,24 +83,17 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 .layouts button:hover{border-color:var(--ink);background:var(--bg)}
 .page{display:grid;place-content:center;gap:4px;width:min(100%,124px);aspect-ratio:8.5/11;padding:7px;background:#fff;box-shadow:0 0 0 1px var(--line),0 4px 12px rgba(36,30,23,.14)}
 .page.four{grid-template-columns:1fr 1fr}
-/* Enlarged list: always fits the window. The controls sit beside it on wide screens and above it on narrow ones. */
-#large{--bar:72px;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fdfdfd;overflow:hidden}
-#large[open]{animation:grow .22s ease-out}
-@keyframes grow{from{opacity:0;transform:scale(.94)}}
-.stage{display:grid;place-items:center;height:100%;padding-top:var(--bar)}
-.board{position:relative;width:min(100vw,(100vh - var(--bar))*1108/1419);width:min(100vw,(100dvh - var(--bar))*1108/1419);aspect-ratio:1108/1419}
-@media (min-aspect-ratio:5/4){#large{--bar:0px}}
-.board img{background:url(/little-lists/skier/little-skiers-thumbnail.webp) 0 0/100% 100%}
+/* Every item is a checkbox laid over the picture, with its own hand-drawn check. */
+.board{position:relative;user-select:none;-webkit-user-select:none}
 .board button{position:absolute;min-height:0;padding:0;border:0;border-radius:8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media (hover:hover){.board button:hover{background:rgba(24,165,69,.09)}}
 .board .marks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#18a545;stroke-linecap:round;stroke-linejoin:round;mix-blend-mode:multiply}
 .marks path{opacity:0;stroke-dasharray:1 2;stroke-dashoffset:1;transition:opacity .15s}
 .marks .on{opacity:.88;stroke-dashoffset:0;transition:stroke-dashoffset .24s ease-out}
 @media (prefers-reduced-motion:reduce){.marks path,.marks .on{transition:none}}
-#clear{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));background:#fff}
-#shrink{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:48px;padding:0;justify-content:center;background:var(--ink);border:0;color:#fff;box-shadow:0 4px 14px rgba(36,30,23,.25)}
-.tapped #shrink{outline:none}
-@media (prefers-reduced-motion:reduce){#large[open]{animation:none}}
+.checks{display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:10px;color:var(--muted)}
+#clear{min-height:44px;border:0;color:var(--ink)}
+#clear:hover{color:var(--accent-dark)}
 #printout{display:none}
 @page{size:portrait;margin:.4in}
 @media print{
@@ -134,9 +124,39 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 <main>
   <h1>Little Skiers Packing List</h1>
   <p class="tagline">Because skiing’s fun once you get there.</p>
-  <div class="thumb" id="list">
-    <div class="sheet"><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt="Illustrated ski packing list for kids. Pack it up: helmet, goggles, mask, chapstick, jacket, pass, gloves, pants, boots, skis or board, water, snacks. Put it on: base layers, underwear, socks, quarter-zip fleece, sunscreen, hat, mittens. Before we go: breakfast, boots, teeth, toots."></div>
-    <button id="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge the packing list"></button>
+  <div class="thumb">
+    <div class="board" id="list" role="group" aria-label="Packing list">
+      <img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt="Illustrated ski packing list. Each item can be checked off.">
+      <svg class="marks" viewBox="0 0 1108 1419" aria-hidden="true"><path pathLength="1" stroke-width="8.5" d="M660 321Q665 327 671 335Q676 320 684 308T694 295"/><path pathLength="1" stroke-width="8.5" d="M660 372Q665 377 671 384Q676 370 684 358T692 349"/><path pathLength="1" stroke-width="8.5" d="M661 421Q665 429 671 438Q676 422 684 410T695 397"/><path pathLength="1" stroke-width="8.5" d="M418 442Q425 448 429 455Q436 441 443 429T452 418"/><path pathLength="1" stroke-width="8.5" d="M681 494Q686 499 691 507Q697 492 705 480T716 469"/><path pathLength="1" stroke-width="8.5" d="M680 542Q686 546 692 555Q697 539 705 527T714 514"/><path pathLength="1" stroke-width="8.5" d="M905 439Q911 447 917 455Q922 440 931 428T939 420"/><path pathLength="1" stroke-width="8.5" d="M698 613Q702 621 706 630Q713 614 721 602T733 590"/><path pathLength="1" stroke-width="8.5" d="M342 645Q349 650 355 657Q360 643 367 631T377 623"/><path pathLength="1" stroke-width="8.5" d="M687 676Q691 684 695 691Q702 677 709 665T721 652"/><path pathLength="1" stroke-width="8.5" d="M909 691Q914 697 918 706Q925 690 932 678T944 665"/><path pathLength="1" stroke-width="8.5" d="M691 726Q696 733 701 742Q707 726 716 714T724 705"/><path pathLength="1" stroke-width="11.5" d="M330 916Q340 926 349 939Q358 915 369 896T391 875"/><path pathLength="1" stroke-width="11.5" d="M331 1030Q340 1038 348 1050Q358 1027 369 1008T383 991"/><path pathLength="1" stroke-width="11.5" d="M460 904Q469 913 477 926Q487 902 501 883T515 866"/><path pathLength="1" stroke-width="11.5" d="M579 961Q584 973 591 988Q602 962 616 943T629 922"/><path pathLength="1" stroke-width="11.5" d="M725 986Q731 993 738 1008Q749 982 763 963T778 944"/><path pathLength="1" stroke-width="11.5" d="M850 952Q860 965 870 977Q878 954 891 935T905 920"/><path pathLength="1" stroke-width="11.5" d="M977 893Q984 904 991 918Q1002 893 1013 874T1028 857"/><path pathLength="1" stroke-width="11.5" d="M978 1002Q984 1011 991 1026Q1002 1000 1014 981T1027 961"/><path pathLength="1" stroke-width="11.5" d="M353 1278Q361 1290 368 1302Q379 1279 392 1260T405 1241"/><path pathLength="1" stroke-width="11.5" d="M566 1273Q571 1280 580 1294Q589 1269 602 1250T615 1228"/><path pathLength="1" stroke-width="11.5" d="M762 1273Q773 1280 782 1295Q791 1269 802 1250T821 1232"/><path pathLength="1" stroke-width="11.5" d="M912 1265Q918 1276 928 1287Q936 1265 949 1246T966 1232"/></svg>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Helmet" data-item="helmet" style="left:58.66%;top:20.93%;width:14.89%;height:3.52%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Goggles" data-item="goggles" style="left:58.66%;top:24.45%;width:16.70%;height:3.59%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Mask" data-item="mask" style="left:58.66%;top:28.05%;width:13.54%;height:4.02%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Chapstick" data-item="chapstick" style="left:25.54%;top:29.25%;width:15.52%;height:3.88%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Jacket" data-item="jacket" style="left:60.65%;top:32.84%;width:13.81%;height:3.59%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Pass" data-item="pass" style="left:60.65%;top:36.43%;width:11.55%;height:4.44%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Water" data-item="water" style="left:80.78%;top:20.44%;width:14.44%;height:12.33%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Gloves" data-item="gloves" style="left:62.09%;top:41.44%;width:13.27%;height:4.09%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Skis or board" data-item="skis" style="left:13.99%;top:43.34%;width:20.31%;height:4.23%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Pants" data-item="pants" style="left:61.10%;top:45.81%;width:12.91%;height:3.74%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Snacks" data-item="snacks" style="left:80.78%;top:35.24%;width:16.25%;height:15.15%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Ski boots" data-item="boots" style="left:61.55%;top:49.54%;width:13.36%;height:3.45%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Base layer top" data-item="top" style="left:25.09%;top:59.55%;width:13.90%;height:10.08%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Underwear" data-item="underwear" style="left:27.08%;top:69.91%;width:9.48%;height:5.14%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Base layer pants" data-item="leggings" style="left:39.35%;top:59.55%;width:8.48%;height:15.50%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Socks" data-item="socks" style="left:48.10%;top:61.66%;width:11.10%;height:11.63%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Quarter-zip fleece" data-item="fleece" style="left:59.57%;top:60.61%;width:15.16%;height:12.68%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Sunscreen" data-item="sunscreen" style="left:75.09%;top:62.02%;width:7.40%;height:9.02%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Hat" data-item="hat" style="left:83.94%;top:58.49%;width:12.18%;height:8.32%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Mittens" data-item="mittens" style="left:83.48%;top:66.95%;width:12.91%;height:6.69%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Breakfast" data-item="breakfast" style="left:26.17%;top:83.51%;width:14.89%;height:13.18%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Snow boots" data-item="snowboots" style="left:42.42%;top:83.51%;width:20.58%;height:13.18%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Brush teeth" data-item="teeth" style="left:63.72%;top:83.51%;width:14.08%;height:13.18%"></button>
+      <button type="button" role="checkbox" aria-checked="false" aria-label="Toots" data-item="toots" style="left:79.24%;top:83.51%;width:16.25%;height:13.18%"></button>
+    </div>
+  </div>
+  <div class="checks">
+    <span id="hint">Check items off as you pack</span>
+    <button id="clear" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9.5L4 14.5a2 2 0 0 1 0-2.8l7.2-7.2a2 2 0 0 1 2.8 0l5.5 5.5a2 2 0 0 1 0 2.8L12.5 20M8 7.8l8.5 8.5"/></svg>Clear all</button>
   </div>
   <div class="actions">
     <div class="likes">
@@ -190,40 +210,6 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
     <button type="button" data-copies="4"><span class="page four"><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt=""><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt=""><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt=""><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt=""></span>4 per page</button>
   </div>
 </dialog>
-<dialog id="large" aria-label="Packing list to check off">
-  <div class="stage">
-    <div class="board">
-      <img id="large-image" width="1108" height="1419" alt="Illustrated ski packing list. Each item can be checked off.">
-      <svg class="marks" viewBox="0 0 1108 1419" aria-hidden="true"><path pathLength="1" stroke-width="8.5" d="M660 321Q665 327 671 335Q676 320 684 308T694 295"/><path pathLength="1" stroke-width="8.5" d="M660 372Q665 377 671 384Q676 370 684 358T692 349"/><path pathLength="1" stroke-width="8.5" d="M661 421Q665 429 671 438Q676 422 684 410T695 397"/><path pathLength="1" stroke-width="8.5" d="M418 442Q425 448 429 455Q436 441 443 429T452 418"/><path pathLength="1" stroke-width="8.5" d="M681 494Q686 499 691 507Q697 492 705 480T716 469"/><path pathLength="1" stroke-width="8.5" d="M680 542Q686 546 692 555Q697 539 705 527T714 514"/><path pathLength="1" stroke-width="8.5" d="M905 439Q911 447 917 455Q922 440 931 428T939 420"/><path pathLength="1" stroke-width="8.5" d="M698 613Q702 621 706 630Q713 614 721 602T733 590"/><path pathLength="1" stroke-width="8.5" d="M342 645Q349 650 355 657Q360 643 367 631T377 623"/><path pathLength="1" stroke-width="8.5" d="M687 676Q691 684 695 691Q702 677 709 665T721 652"/><path pathLength="1" stroke-width="8.5" d="M909 691Q914 697 918 706Q925 690 932 678T944 665"/><path pathLength="1" stroke-width="8.5" d="M691 726Q696 733 701 742Q707 726 716 714T724 705"/><path pathLength="1" stroke-width="11.5" d="M330 916Q340 926 349 939Q358 915 369 896T391 875"/><path pathLength="1" stroke-width="11.5" d="M331 1030Q340 1038 348 1050Q358 1027 369 1008T383 991"/><path pathLength="1" stroke-width="11.5" d="M460 904Q469 913 477 926Q487 902 501 883T515 866"/><path pathLength="1" stroke-width="11.5" d="M579 961Q584 973 591 988Q602 962 616 943T629 922"/><path pathLength="1" stroke-width="11.5" d="M725 986Q731 993 738 1008Q749 982 763 963T778 944"/><path pathLength="1" stroke-width="11.5" d="M850 952Q860 965 870 977Q878 954 891 935T905 920"/><path pathLength="1" stroke-width="11.5" d="M977 893Q984 904 991 918Q1002 893 1013 874T1028 857"/><path pathLength="1" stroke-width="11.5" d="M978 1002Q984 1011 991 1026Q1002 1000 1014 981T1027 961"/><path pathLength="1" stroke-width="11.5" d="M353 1278Q361 1290 368 1302Q379 1279 392 1260T405 1241"/><path pathLength="1" stroke-width="11.5" d="M566 1273Q571 1280 580 1294Q589 1269 602 1250T615 1228"/><path pathLength="1" stroke-width="11.5" d="M762 1273Q773 1280 782 1295Q791 1269 802 1250T821 1232"/><path pathLength="1" stroke-width="11.5" d="M912 1265Q918 1276 928 1287Q936 1265 949 1246T966 1232"/></svg>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Helmet" data-item="helmet" style="left:58.66%;top:20.93%;width:14.89%;height:3.52%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Goggles" data-item="goggles" style="left:58.66%;top:24.45%;width:16.70%;height:3.59%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Mask" data-item="mask" style="left:58.66%;top:28.05%;width:13.54%;height:4.02%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Chapstick" data-item="chapstick" style="left:25.54%;top:29.25%;width:15.52%;height:3.88%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Jacket" data-item="jacket" style="left:60.65%;top:32.84%;width:13.81%;height:3.59%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Pass" data-item="pass" style="left:60.65%;top:36.43%;width:11.55%;height:4.44%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Water" data-item="water" style="left:80.78%;top:20.44%;width:14.44%;height:12.33%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Gloves" data-item="gloves" style="left:62.09%;top:41.44%;width:13.27%;height:4.09%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Skis or board" data-item="skis" style="left:13.99%;top:43.34%;width:20.31%;height:4.23%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Pants" data-item="pants" style="left:61.10%;top:45.81%;width:12.91%;height:3.74%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Snacks" data-item="snacks" style="left:80.78%;top:35.24%;width:16.25%;height:15.15%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Ski boots" data-item="boots" style="left:61.55%;top:49.54%;width:13.36%;height:3.45%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Base layer top" data-item="top" style="left:25.09%;top:59.55%;width:13.90%;height:10.08%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Underwear" data-item="underwear" style="left:27.08%;top:69.91%;width:9.48%;height:5.14%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Base layer pants" data-item="leggings" style="left:39.35%;top:59.55%;width:8.48%;height:15.50%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Socks" data-item="socks" style="left:48.10%;top:61.66%;width:11.10%;height:11.63%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Quarter-zip fleece" data-item="fleece" style="left:59.57%;top:60.61%;width:15.16%;height:12.68%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Sunscreen" data-item="sunscreen" style="left:75.09%;top:62.02%;width:7.40%;height:9.02%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Hat" data-item="hat" style="left:83.94%;top:58.49%;width:12.18%;height:8.32%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Mittens" data-item="mittens" style="left:83.48%;top:66.95%;width:12.91%;height:6.69%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Breakfast" data-item="breakfast" style="left:26.17%;top:83.51%;width:14.89%;height:13.18%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Snow boots" data-item="snowboots" style="left:42.42%;top:83.51%;width:20.58%;height:13.18%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Brush teeth" data-item="teeth" style="left:63.72%;top:83.51%;width:14.08%;height:13.18%"></button>
-      <button type="button" role="checkbox" aria-checked="false" aria-label="Toots" data-item="toots" style="left:79.24%;top:83.51%;width:16.25%;height:13.18%"></button>
-    </div>
-  </div>
-  <button id="clear" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9.5L4 14.5a2 2 0 0 1 0-2.8l7.2-7.2a2 2 0 0 1 2.8 0l5.5 5.5a2 2 0 0 1 0 2.8L12.5 20M8 7.8l8.5 8.5"/></svg>Clear all</button>
-  <button id="shrink" type="button" aria-label="Close the enlarged list" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-</dialog>
 <div id="printout" aria-hidden="true"></div>
 <script>
 // Shared like counter (api/likes.js). If it can't be reached, the heart still works
@@ -268,25 +254,9 @@ $("like").addEventListener("click", () => {
   store.set(KEY, liked ? "1" : "");
   sync(liked ? "like" : "unlike");
 });
-// Printing: the full-size list loads when the dialog opens, then prints once or four times on a page.
-const SHEET = "/little-lists/skier/little-skiers-packing-list.png", full = new Image(), layouts = $("layouts");
-// Enlarging: opens over the page. The X, Esc or the browser's Back button returns to the same spot.
-const large = $("large");
-let spot = 0;
-$("list").addEventListener("click", e => {
-  if (large.open) return;
-  $("large-image").src ||= SHEET;
-  large.classList.toggle("tapped", e.detail > 0); // no focus ring when opened by touch or mouse
-  large.showModal();
-  spot = scrollY;
-  history.scrollRestoration = "manual"; // the browser can restore an outdated position, so keep our own
-  history.pushState({enlarged: true}, "");
-});
-$("shrink").addEventListener("click", () => large.close());
-
 // Checking off: each item toggles its own green check. The checked ones are kept in a cookie for a year,
 // renewed on every visit (Safari shortens cookies set by a page to seven days).
-const items = [...large.querySelectorAll("[data-item]")], marks = large.querySelectorAll(".marks path");
+const items = [...$("list").querySelectorAll("[data-item]")], marks = $("list").querySelectorAll(".marks path");
 const saved = document.cookie.match(/(?:^|; )skier_checks=([^;]*)/);
 const checked = new Set((saved ? saved[1].split(".") : []).filter(id => items.some(i => i.dataset.item === id)));
 function showChecks(){
@@ -296,6 +266,7 @@ function showChecks(){
     marks[i].classList.toggle("on", on);
   });
   $("clear").hidden = !checked.size;
+  $("hint").hidden = !!checked.size;
 }
 function saveChecks(){
   document.cookie = `skier_checks=${[...checked].join(".")}; path=/little-lists/skier; max-age=${checked.size ? 31536000 : 0}; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
@@ -305,16 +276,12 @@ items.forEach(item => item.addEventListener("click", () => {
   checked.delete(id) || checked.add(id);
   showChecks(); saveChecks();
 }));
-$("clear").addEventListener("click", () => { checked.clear(); $("shrink").focus(); showChecks(); saveChecks(); });
+$("clear").addEventListener("click", () => { checked.clear(); items[0].focus({preventScroll: true}); showChecks(); saveChecks(); });
 showChecks();
 if (checked.size) saveChecks();
-large.addEventListener("keydown", () => large.classList.remove("tapped"));
-large.addEventListener("close", () => { if (history.state?.enlarged) history.back(); });
-addEventListener("popstate", () => {
-  if (large.open) large.close();
-  scrollTo({top: spot, behavior: "instant"});
-  history.scrollRestoration = "auto";
-});
+
+// Printing: the full-size list loads when the dialog opens, then prints once or four times on a page.
+const SHEET = "/little-lists/skier/little-skiers-packing-list.png", full = new Image(), layouts = $("layouts");
 $("print").addEventListener("click", () => { full.src ||= SHEET; layouts.showModal(); });
 $("close").addEventListener("click", () => layouts.close());
 layouts.addEventListener("click", async e => {
