@@ -32,10 +32,10 @@ img{display:block;width:100%;height:auto}
 .sheet{position:relative}
 /* For keyboards and screen readers; taps land on the picture, so it can still be pressed and held to save. */
 #zoom{position:absolute;inset:0;min-height:0;padding:0;border:0;border-radius:4px;background:none;pointer-events:none}
-.checks{display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:10px;color:var(--muted)}
+.checks{display:flex;justify-content:center;align-items:center;min-height:44px;margin:-14px 0 6px;color:var(--muted)}
 #clear-here{min-height:44px;border:0;color:var(--ink)}
 #clear-here:hover{color:var(--accent-dark)}
-.actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:6px 0 48px}
+.actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:24px 0 48px}
 .likes{display:flex;align-items:center}
 .buttons{position:relative;display:flex;gap:8px}
 button,.menu a{font:inherit;font-weight:700;color:inherit;cursor:pointer}
@@ -147,16 +147,16 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 <main>
   <h1>Little Skiers Packing List</h1>
   <p class="tagline">Because skiing’s fun once you get there.</p>
+  <div class="checks">
+    <span id="hint">Check items off as you pack</span>
+    <button id="clear-here" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9.5L4 14.5a2 2 0 0 1 0-2.8l7.2-7.2a2 2 0 0 1 2.8 0l5.5 5.5a2 2 0 0 1 0 2.8L12.5 20M8 7.8l8.5 8.5"/></svg>Clear all</button>
+  </div>
   <div class="thumb" id="list">
     <div class="sheet">
       <img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt="Illustrated ski packing list for kids. Pack it up: helmet, goggles, mask, chapstick, jacket, pass, gloves, pants, boots, skis or board, water, snacks. Put it on: base layers, underwear, ski socks, quarter-zip fleece, sunscreen, hat, mittens. Before we go: breakfast, boots, teeth, toots.">
       <svg class="marks" viewBox="0 0 1108 1419" aria-hidden="true"><path pathLength="1" stroke-width="8.5" d="M660 321Q665 327 671 335Q676 320 684 308T694 295"/><path pathLength="1" stroke-width="8.5" d="M660 372Q665 377 671 384Q676 370 684 358T692 349"/><path pathLength="1" stroke-width="8.5" d="M661 421Q665 429 671 438Q676 422 684 410T695 397"/><path pathLength="1" stroke-width="8.5" d="M418 442Q425 448 429 455Q436 441 443 429T452 418"/><path pathLength="1" stroke-width="8.5" d="M681 494Q686 499 691 507Q697 492 705 480T716 469"/><path pathLength="1" stroke-width="8.5" d="M680 542Q686 546 692 555Q697 539 705 527T714 514"/><path pathLength="1" stroke-width="11.5" d="M942 368Q953 380 961 394Q971 369 982 350T996 329"/><path pathLength="1" stroke-width="8.5" d="M698 613Q702 621 706 630Q713 614 721 602T733 590"/><path pathLength="1" stroke-width="8.5" d="M342 645Q349 650 355 657Q360 643 367 631T377 623"/><path pathLength="1" stroke-width="8.5" d="M687 676Q691 684 695 691Q702 677 709 665T721 652"/><path pathLength="1" stroke-width="11.5" d="M966 592Q972 604 981 618Q990 593 1001 574T1019 555"/><path pathLength="1" stroke-width="8.5" d="M691 726Q696 733 701 742Q707 726 716 714T724 705"/><path pathLength="1" stroke-width="11.5" d="M330 916Q340 926 349 939Q358 915 369 896T391 875"/><path pathLength="1" stroke-width="11.5" d="M331 1030Q340 1038 348 1050Q358 1027 369 1008T383 991"/><path pathLength="1" stroke-width="11.5" d="M460 904Q469 913 477 926Q487 902 501 883T515 866"/><path pathLength="1" stroke-width="11.5" d="M579 961Q584 973 591 988Q602 962 616 943T629 922"/><path pathLength="1" stroke-width="11.5" d="M725 986Q731 993 738 1008Q749 982 763 963T778 944"/><path pathLength="1" stroke-width="11.5" d="M850 952Q860 965 870 977Q878 954 891 935T905 920"/><path pathLength="1" stroke-width="11.5" d="M977 893Q984 904 991 918Q1002 893 1013 874T1028 857"/><path pathLength="1" stroke-width="11.5" d="M978 1002Q984 1011 991 1026Q1002 1000 1014 981T1027 961"/><path pathLength="1" stroke-width="11.5" d="M353 1278Q361 1290 368 1302Q379 1279 392 1260T405 1241"/><path pathLength="1" stroke-width="11.5" d="M566 1273Q571 1280 580 1294Q589 1269 602 1250T615 1228"/><path pathLength="1" stroke-width="11.5" d="M762 1273Q773 1280 782 1295Q791 1269 802 1250T821 1232"/><path pathLength="1" stroke-width="11.5" d="M912 1265Q918 1276 928 1287Q936 1265 949 1246T966 1232"/></svg>
     </div>
     <button id="zoom" type="button" aria-haspopup="dialog" aria-label="Open the packing list to check items off"></button>
-  </div>
-  <div class="checks">
-    <span id="hint">Check items off as you pack</span>
-    <button id="clear-here" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9.5L4 14.5a2 2 0 0 1 0-2.8l7.2-7.2a2 2 0 0 1 2.8 0l5.5 5.5a2 2 0 0 1 0 2.8L12.5 20M8 7.8l8.5 8.5"/></svg>Clear all</button>
   </div>
   <div class="actions">
     <div class="likes">
