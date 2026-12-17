@@ -27,14 +27,9 @@ h1{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(2.2rem,8
 .thumb{display:block;width:min(100%,380px);margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:0 16px 50px rgba(36,30,23,.08)}
 img{display:block;width:100%;height:auto}
 .thumb img{border-radius:12px}
-.thumb{position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.sheet{position:relative}
-.thumb .marks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#18a545;stroke-linecap:round;stroke-linejoin:round;mix-blend-mode:multiply}
-.marks path{opacity:0;stroke-dasharray:1 2;stroke-dashoffset:1;transition:opacity .15s}
-.checked .marks path{opacity:.88;stroke-dashoffset:0;transition:opacity .01s calc(var(--i)*45ms),stroke-dashoffset .22s ease-out calc(var(--i)*45ms)}
+.thumb{position:relative;cursor:zoom-in;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 /* For keyboards and screen readers; taps land on the picture, so it can still be pressed and held to save. */
-#check{position:absolute;inset:0;min-height:0;padding:0;border:0;border-radius:24px;background:none;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.marks path,.checked .marks path{transition:none}}
+#zoom{position:absolute;inset:0;min-height:0;padding:0;border:0;border-radius:24px;background:none;pointer-events:none}
 .actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:24px 0 48px}
 .likes{display:flex;align-items:center}
 .buttons{position:relative;display:flex;gap:8px}
@@ -90,6 +85,15 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 .layouts button:hover{border-color:var(--ink);background:var(--bg)}
 .page{display:grid;place-content:center;gap:4px;width:min(100%,124px);aspect-ratio:8.5/11;padding:7px;background:#fff;box-shadow:0 0 0 1px var(--line),0 4px 12px rgba(36,30,23,.14)}
 .page.four{grid-template-columns:1fr 1fr}
+/* Enlarged list: as tall as the window. On narrow screens it is wider than the window and pans sideways. */
+#large{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fdfdfd;overflow:hidden;cursor:zoom-out}
+#large[open]{animation:grow .22s ease-out}
+@keyframes grow{from{opacity:0;transform:scale(.94)}}
+.pan{display:flex;height:100%;overflow-x:auto;overflow-y:hidden}
+.pan img{width:auto;height:100%;max-width:none;flex:none;margin:0 auto;background:url(/little-lists/skier/little-skiers-thumbnail.webp) 0 0/100% 100%}
+#shrink{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:48px;padding:0;justify-content:center;background:var(--ink);border:0;color:#fff;box-shadow:0 4px 14px rgba(36,30,23,.25)}
+.tapped #shrink{outline:none}
+@media (prefers-reduced-motion:reduce){#large[open]{animation:none}}
 #printout{display:none}
 @page{size:portrait;margin:.4in}
 @media print{
@@ -121,8 +125,8 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
   <h1>Little Skiers Packing List</h1>
   <p class="tagline">Because skiing’s fun once you get there.</p>
   <div class="thumb" id="list">
-    <div class="sheet"><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt="Illustrated ski packing list for kids. Pack it up: helmet, goggles, mask, chapstick, jacket, pass, gloves, pants, boots, skis or board, water, snacks. Put it on: base layers, underwear, socks, quarter-zip fleece, sunscreen, hat, mittens. Before we go: breakfast, boots, teeth, toots."><svg class="marks" viewBox="0 0 1108 1419" aria-hidden="true"><path style="--i:0" pathLength="1" stroke-width="8.5" d="M660 321Q665 327 671 335Q676 320 684 308T694 295"/><path style="--i:1" pathLength="1" stroke-width="8.5" d="M660 372Q665 377 671 384Q676 370 684 358T692 349"/><path style="--i:2" pathLength="1" stroke-width="8.5" d="M661 421Q665 429 671 438Q676 422 684 410T695 397"/><path style="--i:3" pathLength="1" stroke-width="8.5" d="M418 442Q425 448 429 455Q436 441 443 429T452 418"/><path style="--i:4" pathLength="1" stroke-width="8.5" d="M681 494Q686 499 691 507Q697 492 705 480T716 469"/><path style="--i:5" pathLength="1" stroke-width="8.5" d="M680 542Q686 546 692 555Q697 539 705 527T714 514"/><path style="--i:6" pathLength="1" stroke-width="8.5" d="M905 439Q911 447 917 455Q922 440 931 428T939 420"/><path style="--i:7" pathLength="1" stroke-width="8.5" d="M698 613Q702 621 706 630Q713 614 721 602T733 590"/><path style="--i:8" pathLength="1" stroke-width="8.5" d="M342 645Q349 650 355 657Q360 643 367 631T377 623"/><path style="--i:9" pathLength="1" stroke-width="8.5" d="M687 676Q691 684 695 691Q702 677 709 665T721 652"/><path style="--i:10" pathLength="1" stroke-width="8.5" d="M909 691Q914 697 918 706Q925 690 932 678T944 665"/><path style="--i:11" pathLength="1" stroke-width="8.5" d="M691 726Q696 733 701 742Q707 726 716 714T724 705"/><path style="--i:12" pathLength="1" stroke-width="11.5" d="M330 916Q340 926 349 939Q358 915 369 896T391 875"/><path style="--i:13" pathLength="1" stroke-width="11.5" d="M331 1030Q340 1038 348 1050Q358 1027 369 1008T383 991"/><path style="--i:14" pathLength="1" stroke-width="11.5" d="M460 904Q469 913 477 926Q487 902 501 883T515 866"/><path style="--i:15" pathLength="1" stroke-width="11.5" d="M579 961Q584 973 591 988Q602 962 616 943T629 922"/><path style="--i:16" pathLength="1" stroke-width="11.5" d="M725 986Q731 993 738 1008Q749 982 763 963T778 944"/><path style="--i:17" pathLength="1" stroke-width="11.5" d="M850 952Q860 965 870 977Q878 954 891 935T905 920"/><path style="--i:18" pathLength="1" stroke-width="11.5" d="M977 893Q984 904 991 918Q1002 893 1013 874T1028 857"/><path style="--i:19" pathLength="1" stroke-width="11.5" d="M978 1002Q984 1011 991 1026Q1002 1000 1014 981T1027 961"/><path style="--i:20" pathLength="1" stroke-width="11.5" d="M353 1278Q361 1290 368 1302Q379 1279 392 1260T405 1241"/><path style="--i:21" pathLength="1" stroke-width="11.5" d="M566 1273Q571 1280 580 1294Q589 1269 602 1250T615 1228"/><path style="--i:22" pathLength="1" stroke-width="11.5" d="M762 1273Q773 1280 782 1295Q791 1269 802 1250T821 1232"/><path style="--i:23" pathLength="1" stroke-width="11.5" d="M912 1265Q918 1276 928 1287Q936 1265 949 1246T966 1232"/></svg></div>
-    <button id="check" type="button" aria-pressed="false" aria-label="Check off everything on the list"></button>
+    <div class="sheet"><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt="Illustrated ski packing list for kids. Pack it up: helmet, goggles, mask, chapstick, jacket, pass, gloves, pants, boots, skis or board, water, snacks. Put it on: base layers, underwear, socks, quarter-zip fleece, sunscreen, hat, mittens. Before we go: breakfast, boots, teeth, toots."></div>
+    <button id="zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge the packing list"></button>
   </div>
   <div class="actions">
     <div class="likes">
@@ -176,6 +180,10 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
     <button type="button" data-copies="4"><span class="page four"><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt=""><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt=""><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt=""><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt=""></span>4 per page</button>
   </div>
 </dialog>
+<dialog id="large" aria-label="Enlarged packing list">
+  <div class="pan" id="pan" tabindex="-1"><img id="large-image" width="1108" height="1419" alt="Illustrated ski packing list for kids. Pack it up: helmet, goggles, mask, chapstick, jacket, pass, gloves, pants, boots, skis or board, water, snacks. Put it on: base layers, underwear, socks, quarter-zip fleece, sunscreen, hat, mittens. Before we go: breakfast, boots, teeth, toots."></div>
+  <button id="shrink" type="button" aria-label="Close the enlarged list" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</dialog>
 <div id="printout" aria-hidden="true"></div>
 <script>
 // Shared like counter (api/likes.js). If it can't be reached, the heart still works
@@ -220,11 +228,22 @@ $("like").addEventListener("click", () => {
   store.set(KEY, liked ? "1" : "");
   sync(liked ? "like" : "unlike");
 });
-$("list").addEventListener("click", () => {
-  $("check").setAttribute("aria-pressed", $("list").classList.toggle("checked"));
-});
 // Printing: the full-size list loads when the dialog opens, then prints once or four times on a page.
 const SHEET = "/little-lists/skier/little-skiers-packing-list.png", full = new Image(), layouts = $("layouts");
+// Enlarging: opens over the page. A tap, the X, Esc or the browser's Back button returns to the same spot.
+const large = $("large");
+$("list").addEventListener("click", e => {
+  if (large.open) return;
+  $("large-image").src ||= SHEET;
+  large.classList.toggle("tapped", e.detail > 0); // no focus ring when opened by touch or mouse
+  large.showModal();
+  $("pan").scrollLeft = ($("pan").scrollWidth - $("pan").clientWidth) / 2;
+  history.pushState({enlarged: true}, "");
+});
+large.addEventListener("click", () => large.close());
+large.addEventListener("keydown", () => large.classList.remove("tapped"));
+large.addEventListener("close", () => { if (history.state?.enlarged) history.back(); });
+addEventListener("popstate", () => { if (large.open) large.close(); });
 $("print").addEventListener("click", () => { full.src ||= SHEET; layouts.showModal(); });
 $("close").addEventListener("click", () => layouts.close());
 layouts.addEventListener("click", async e => {
