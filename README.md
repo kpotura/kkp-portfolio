@@ -60,9 +60,9 @@ npm run build     # production build into dist/
   Add more shadcn components with `npx shadcn@latest add <name>`.
 - `public/` is served as-is: `styles.css` (shared by every page) and photos.
 - `public/little-lists/skier/` is the Little Skiers packing list page.
-- `api/likes.js` counts its likes across all visitors. It needs the Upstash
-  Redis integration connected under the Vercel project's Storage tab; until
-  then each visitor sees only their own like.
+- `api/likes.js` counts its likes across all visitors. It needs a Redis
+  database connected under the Vercel project's Storage tab; without one, each
+  visitor sees only their own like.
 
 ## Still to do
 
