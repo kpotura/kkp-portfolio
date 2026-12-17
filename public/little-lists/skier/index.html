@@ -26,10 +26,12 @@ h1{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(2.2rem,8
 .thumb{display:block;width:min(100%,380px);margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:0 16px 50px rgba(36,30,23,.08)}
 img{display:block;width:100%;height:auto}
 .thumb img{border-radius:12px}
-.actions{position:relative;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:24px 0 48px}
-button,.menu a{font:inherit;font-weight:700;color:inherit;cursor:pointer}
-button{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border:1px solid var(--ink);border-radius:999px;background:transparent}
-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:24px 0 48px}
+.likes{display:flex;align-items:center}
+.buttons{position:relative;display:flex;gap:8px}
+button,.button,.menu a{font:inherit;font-weight:700;color:inherit;cursor:pointer}
+button,.button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;text-decoration:none;border:1px solid var(--ink);border-radius:999px;background:transparent}
+button svg,.button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #like{width:48px;height:48px;padding:0;justify-content:center;border:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #like svg{width:32px;height:32px;stroke-width:1.75;overflow:visible;transform-origin:50% 90%;transition:fill .15s,stroke .15s}
 #like:hover svg{stroke:var(--accent)}
@@ -46,8 +48,8 @@ button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;s
 @media (prefers-reduced-motion:reduce){#like.bounce svg{animation:none}}
 #like[aria-pressed=true] svg{fill:var(--accent);stroke:var(--accent)}
 #share{background:var(--ink);color:#fff}
-#count{min-width:4.2em;margin-left:-8px;color:var(--muted);font-variant-numeric:tabular-nums}
-.menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:2;width:min(100%,260px);padding:8px;margin:0;list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 50px rgba(36,30,23,.18)}
+#count{min-width:3.4em;margin-left:4px;color:var(--muted);font-variant-numeric:tabular-nums}
+.menu{position:absolute;top:calc(100% + 8px);right:0;z-index:2;width:180px;padding:8px;margin:0;list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 50px rgba(36,30,23,.18)}
 .menu a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;text-decoration:none}
 .menu a:hover{background:var(--bg)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -63,14 +65,18 @@ button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;s
     <img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt="Illustrated ski packing list for kids. Pack it up: helmet, goggles, mask, chapstick, jacket, pass, gloves, pants, boots, skis or board, water, snacks. Put it on: base layers, underwear, socks, hoodie, sunscreen, hat, mittens. Before we go: breakfast, boots, teeth, toots.">
   </a>
   <div class="actions">
+    <div class="likes">
     <button id="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.1-8.5 11.2-8.5 11.2Z"/></svg></button>
     <span id="count" role="status">0 likes</span>
+    </div>
+    <div class="buttons">
+    <a class="button" id="save" href="/little-lists/skier/little-skiers-packing-list.png" download="little-skiers-packing-list.png"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5V15M7.5 10.5 12 15l4.5-4.5M5 16v4.5h14V16"/></svg>Save</a>
     <button id="share" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v8h14v-8"/></svg>Share</button>
     <ul class="menu" id="menu" hidden>
       <li><a id="email" href="#">Email</a></li>
       <li><a id="text" href="#">Text</a></li>
-      <li><a id="download" href="/little-lists/skier/little-skiers-packing-list.png" download="little-skiers-packing-list.png">Download</a></li>
     </ul>
+    </div>
   </div>
   <img class="skiers" src="/little-lists/skier/two-young-skiers.jpg" width="1280" height="888" alt="Two young skiers in helmets, goggles and puffy jackets sitting side by side in the snow, one smiling and one holding up a red animal-face mitten.">
   <p class="project">a little lists project</p>
@@ -119,7 +125,7 @@ $("text").href = "sms:?&body=" + encodeURIComponent(message);
 function menu(open){ $("menu").hidden = !open; $("share").setAttribute("aria-expanded", open); }
 $("share").addEventListener("click", () => menu($("menu").hidden));
 $("menu").addEventListener("click", e => { if (e.target.closest("a")) menu(false); });
-document.addEventListener("click", e => { if (!e.target.closest(".actions")) menu(false); });
+document.addEventListener("click", e => { if (!e.target.closest(".buttons")) menu(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("menu").hidden) { menu(false); $("share").focus(); } });
 </script>
 </body>
