@@ -87,7 +87,7 @@ export default async function handler(req, res) {
   try {
     if (req.method === 'GET') {
       const [count] = await redis(db, [['SCARD', key]]);
-      return res.status(200).json({ count });
+      return res.status(200).json({ count, store: db.direct ? 'redis' : 'upstash' });
     }
     if (req.method !== 'POST') {
       res.setHeader('Allow', 'GET, POST');
