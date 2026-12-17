@@ -32,8 +32,10 @@ img{display:block;width:100%;height:auto}
 .sheet{position:relative}
 /* For keyboards and screen readers; taps land on the picture, so it can still be pressed and held to save. */
 #zoom{position:absolute;inset:0;min-height:0;padding:0;border:0;border-radius:4px;background:none;pointer-events:none}
-.hint{text-align:center;color:var(--muted);margin:20px 0 0}
-.actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0 48px}
+.checks{display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:10px;color:var(--muted)}
+#clear-here{min-height:44px;border:0;color:var(--ink)}
+#clear-here:hover{color:var(--accent-dark)}
+.actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:6px 0 48px}
 .likes{display:flex;align-items:center}
 .buttons{position:relative;display:flex;gap:8px}
 button,.menu a{font:inherit;font-weight:700;color:inherit;cursor:pointer}
@@ -145,7 +147,10 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
     </div>
     <button id="zoom" type="button" aria-haspopup="dialog" aria-label="Open the packing list to check items off"></button>
   </div>
-  <p class="hint">Check items off as you pack</p>
+  <div class="checks">
+    <span id="hint">Check items off as you pack</span>
+    <button id="clear-here" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9.5L4 14.5a2 2 0 0 1 0-2.8l7.2-7.2a2 2 0 0 1 2.8 0l5.5 5.5a2 2 0 0 1 0 2.8L12.5 20M8 7.8l8.5 8.5"/></svg>Clear all</button>
+  </div>
   <div class="actions">
     <div class="likes">
     <button id="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.1-8.5 11.2-8.5 11.2Z"/></svg></button>
@@ -310,7 +315,8 @@ function showChecks(){
     item.setAttribute("aria-checked", on);
     drawings.forEach(d => d.children[i].classList.toggle("on", on)); // the main picture and the large one
   });
-  $("clear").hidden = !checked.size;
+  $("clear").hidden = $("clear-here").hidden = !checked.size;
+  $("hint").hidden = !!checked.size;
 }
 function saveChecks(){
   document.cookie = `skier_checks=${[...checked].join(".")}; path=/little-lists/skier; max-age=${checked.size ? 31536000 : 0}; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
@@ -320,7 +326,9 @@ items.forEach(item => item.addEventListener("click", () => {
   checked.delete(id) || checked.add(id);
   showChecks(); saveChecks();
 }));
-$("clear").addEventListener("click", () => { checked.clear(); $("shrink").focus(); showChecks(); saveChecks(); });
+function clearChecks(next){ checked.clear(); $(next).focus({preventScroll: true}); showChecks(); saveChecks(); }
+$("clear").addEventListener("click", () => clearChecks("shrink"));
+$("clear-here").addEventListener("click", () => clearChecks("zoom"));
 showChecks();
 if (checked.size) saveChecks();
 
