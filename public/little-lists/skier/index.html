@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Skiers Packing List — Kelley Poturalski</title>
+<meta name="description" content="A picture packing list for little skiers: pack it up, put it on, and before we go.">
+<meta property="og:title" content="Little Skiers Packing List">
+<meta property="og:description" content="A picture packing list for little skiers.">
+<meta property="og:image" content="https://www.kelleypoturalski.com/little-lists/skier/little-skiers-packing-list.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3efe9;--paper:#fffdf9;--ink:#20211f;--muted:#66645e;--line:#d8d1c6;--accent:#FF383C;--accent-dark:#7d382d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6}
+.site-header{width:min(calc(100% - 40px),1200px);margin:0 auto;padding:24px 0}
+.brand{width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:700;letter-spacing:-.04em;color:inherit}
+main{width:min(calc(100% - 40px),640px);margin:0 auto;padding:16px 0 72px}
+h1{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.02;letter-spacing:-.03em;text-align:center;text-wrap:balance;margin:0 0 28px}
+.thumb{display:block;width:min(100%,380px);margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:0 16px 50px rgba(36,30,23,.08)}
+img{display:block;width:100%;height:auto}
+.thumb img{border-radius:12px}
+.actions{position:relative;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:24px 0 48px}
+button,.menu a{font:inherit;font-weight:700;color:inherit;cursor:pointer}
+button{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border:1px solid var(--ink);border-radius:999px;background:transparent}
+button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#like[aria-pressed=true]{border-color:var(--accent-dark);color:var(--accent-dark)}
+#like[aria-pressed=true] svg{fill:var(--accent);stroke:var(--accent)}
+#share{background:var(--ink);color:#fff}
+#count{min-width:4.2em;color:var(--muted);font-variant-numeric:tabular-nums}
+.menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:2;width:min(100%,260px);padding:8px;margin:0;list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 50px rgba(36,30,23,.18)}
+.menu a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;text-decoration:none}
+.menu a:hover{background:var(--bg)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skiers{border:1px solid var(--line);border-radius:24px}
+.project{text-align:center;margin:24px 0 0;font-size:1.1rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/" aria-label="Kelley Poturalski, home">KP</a></header>
+<main>
+  <h1>Little Skiers Packing List</h1>
+  <a class="thumb" href="/little-lists/skier/little-skiers-packing-list.png" aria-label="Open the full-size packing list">
+    <img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt="Illustrated ski packing list for kids. Pack it up: helmet, goggles, mask, chapstick, jacket, pass, gloves, pants, boots, skis or board, water, snacks. Put it on: base layers, underwear, socks, hoodie, sunscreen, hat, mittens. Before we go: breakfast, boots, teeth, toots.">
+  </a>
+  <div class="actions">
+    <button id="like" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.1-8.5 11.2-8.5 11.2Z"/></svg><span>Like</span></button>
+    <span id="count" role="status">0 likes</span>
+    <button id="share" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v8h14v-8"/></svg>Share</button>
+    <ul class="menu" id="menu" hidden>
+      <li><a id="email" href="#">Email</a></li>
+      <li><a id="text" href="#">Text</a></li>
+      <li><a id="download" href="/little-lists/skier/little-skiers-packing-list.png" download="little-skiers-packing-list.png">Download</a></li>
+    </ul>
+  </div>
+  <img class="skiers" src="/little-lists/skier/two-young-skiers.jpg" width="1280" height="888" alt="Two young skiers in helmets, goggles and puffy jackets sitting side by side in the snow, one smiling and one holding up a red animal-face mitten.">
+  <p class="project">a little lists project</p>
+</main>
+<script>
+// Address of the shared like counter. While this is empty, each visitor sees only their own like.
+// GET returns {"count": n}. POST {"action": "like" | "unlike"} returns the new {"count": n}.
+const LIKES_ENDPOINT = "";
+const KEY = "little-lists:skier:liked";
+const $ = id => document.getElementById(id);
+const store = {
+  get(){ try { return localStorage.getItem(KEY) === "1"; } catch { return false; } },
+  set(v){ try { v ? localStorage.setItem(KEY, "1") : localStorage.removeItem(KEY); } catch {} }
+};
+let liked = store.get(), count = liked ? 1 : 0;
+function draw(){
+  $("like").setAttribute("aria-pressed", liked);
+  $("count").textContent = count + (count === 1 ? " like" : " likes");
+}
+async function call(options){
+  const r = await fetch(LIKES_ENDPOINT, options);
+  if (!r.ok) throw new Error(r.status);
+  count = Number((await r.json()).count) || 0;
+}
+draw();
+if (LIKES_ENDPOINT) call().then(draw).catch(() => {});
+$("like").addEventListener("click", async () => {
+  const before = [liked, count];
+  liked = !liked; count = Math.max(0, count + (liked ? 1 : -1)); draw();
+  if (LIKES_ENDPOINT) {
+    $("like").disabled = true;
+    try {
+      await call({method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({action: liked ? "like" : "unlike"})});
+    } catch { [liked, count] = before; }
+    $("like").disabled = false; draw();
+  }
+  store.set(liked);
+});
+const link = location.href.split(/[?#]/)[0];
+const message = "Little Skiers Packing List: " + link;
+$("email").href = "mailto:?subject=" + encodeURIComponent("Little Skiers Packing List") + "&body=" + encodeURIComponent(message);
+$("text").href = "sms:?&body=" + encodeURIComponent(message);
+function menu(open){ $("menu").hidden = !open; $("share").setAttribute("aria-expanded", open); }
+$("share").addEventListener("click", () => menu($("menu").hidden));
+$("menu").addEventListener("click", e => { if (e.target.closest("a")) menu(false); });
+document.addEventListener("click", e => { if (!e.target.closest(".actions")) menu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("menu").hidden) { menu(false); $("share").focus(); } });
+</script>
+</body>
+</html>
