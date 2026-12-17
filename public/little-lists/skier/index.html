@@ -232,18 +232,25 @@ $("like").addEventListener("click", () => {
 const SHEET = "/little-lists/skier/little-skiers-packing-list.png", full = new Image(), layouts = $("layouts");
 // Enlarging: opens over the page. A tap, the X, Esc or the browser's Back button returns to the same spot.
 const large = $("large");
+let spot = 0;
 $("list").addEventListener("click", e => {
   if (large.open) return;
   $("large-image").src ||= SHEET;
   large.classList.toggle("tapped", e.detail > 0); // no focus ring when opened by touch or mouse
   large.showModal();
   $("pan").scrollLeft = ($("pan").scrollWidth - $("pan").clientWidth) / 2;
+  spot = scrollY;
+  history.scrollRestoration = "manual"; // the browser can restore an outdated position, so keep our own
   history.pushState({enlarged: true}, "");
 });
 large.addEventListener("click", () => large.close());
 large.addEventListener("keydown", () => large.classList.remove("tapped"));
 large.addEventListener("close", () => { if (history.state?.enlarged) history.back(); });
-addEventListener("popstate", () => { if (large.open) large.close(); });
+addEventListener("popstate", () => {
+  if (large.open) large.close();
+  scrollTo({top: spot, behavior: "instant"});
+  history.scrollRestoration = "auto";
+});
 $("print").addEventListener("click", () => { full.src ||= SHEET; layouts.showModal(); });
 $("close").addEventListener("click", () => layouts.close());
 layouts.addEventListener("click", async e => {
