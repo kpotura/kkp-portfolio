@@ -91,7 +91,9 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 .page{display:grid;align-content:center;gap:4px;width:min(100%,124px);aspect-ratio:8.5/11;padding:7px;background:#fff;box-shadow:0 0 0 1px var(--line),0 4px 12px rgba(36,30,23,.14)}
 .page.four{grid-template-columns:1fr 1fr}
 /* Backgrounds and no-pin marks, so browser extensions do not put a Save button on the print layouts. */
-.page i{display:block;aspect-ratio:720/922;background:url(/little-lists/skier/little-skiers-thumbnail.webp) 0 0/100% 100%}
+.page i{position:relative;display:block;aspect-ratio:720/922;background:url(/little-lists/skier/little-skiers-thumbnail.webp) 0 0/100% 100%}
+.page i::after{content:"www.LittleLists.fun";position:absolute;left:50%;top:98.5%;font-size:12px;font-style:normal;font-weight:700;line-height:1;white-space:nowrap;transform:translateX(-50%) scale(.46);transform-origin:50% 0}
+.page.four i::after{transform:translateX(-50%) scale(.23)}
 /* Enlarged list: always fits the window. The controls sit beside it on wide screens and above it on narrow ones. */
 #large{--bar:72px;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fdfdfd;overflow:hidden}
 #large[open]{animation:grow .22s ease-out}
@@ -116,10 +118,13 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 @page{size:portrait;margin:.4in}
 @media print{
   html[data-print],html[data-print] body{background:#fff}
-  html[data-print] body>:not(#printout),html[data-print]>:not(head,body),html[data-print] #printout>:not(img){display:none!important}
+  html[data-print] body>:not(#printout),html[data-print]>:not(head,body),html[data-print] #printout>:not(.copy),html[data-print] .copy>:not(img,a){display:none!important}
   html[data-print] #printout{display:grid;gap:.3in}
   html[data-print="4"] #printout{grid-template-columns:1fr 1fr}
-  #printout img{break-inside:avoid}
+  .copy{break-inside:avoid}
+  /* The address tucks up into the blank strip at the bottom of the picture, so everything still fits one page. */
+  .copy a{display:block;margin-top:-.1in;text-align:center;font-size:16pt;font-weight:700;line-height:1.2;color:#0b0b0b;text-decoration:none}
+  html[data-print="4"] .copy a{margin-top:-.03in;font-size:9pt}
 }
 /* The KP mark is a snow globe: it shakes, then snows. */
 #globe{position:relative;overflow:hidden}
@@ -349,12 +354,14 @@ layouts.addEventListener("click", async e => {
   if (!layouts.open) return;
   const copies = Number(choice.dataset.copies);
   $("printout").replaceChildren(...Array.from({length: copies}, () => {
-    const sheet = Object.assign(new Image(), {src: SHEET, alt: ""});
+    const copy = document.createElement("div"), sheet = Object.assign(new Image(), {src: SHEET, alt: ""});
+    copy.className = "copy";
     sheet.setAttribute("data-pin-nopin", "true");
     sheet.setAttribute("nopin", "nopin");
-    return sheet;
+    copy.append(sheet, Object.assign(document.createElement("a"), {href: "https://www.LittleLists.fun", textContent: "www.LittleLists.fun"}));
+    return copy;
   }));
-  await Promise.all([...$("printout").children].map(i => i.complete || i.decode().catch(() => {})));
+  await Promise.all([...$("printout").querySelectorAll("img")].map(i => i.complete || i.decode().catch(() => {})));
   document.documentElement.dataset.print = copies;
   layouts.close();
   window.print();
