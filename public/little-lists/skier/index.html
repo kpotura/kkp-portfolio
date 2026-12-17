@@ -24,12 +24,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system
 main{width:min(calc(100% - 40px),640px);margin:0 auto;padding:56px 0 40px}
 h1{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.02;letter-spacing:-.03em;text-align:center;text-wrap:balance;margin:0 0 12px}
 .tagline{text-align:center;text-wrap:balance;font-size:1.15rem;line-height:1.45;color:var(--muted);margin:0 0 28px}
-.thumb{display:block;width:min(100%,380px);margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:0 16px 50px rgba(36,30,23,.08)}
+.thumb,.polaroid{background:#fffefb;border:1px solid #e6e0d6;border-radius:4px;box-shadow:0 1px 2px rgba(36,30,23,.14),0 16px 40px rgba(36,30,23,.16)}
+.thumb{display:block;width:min(100%,380px);margin:0 auto;padding:16px}
 img{display:block;width:100%;height:auto}
-.thumb img{border-radius:12px}
+.thumb img{mix-blend-mode:multiply}
 .thumb{position:relative;cursor:zoom-in;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 /* For keyboards and screen readers; taps land on the picture, so it can still be pressed and held to save. */
-#zoom{position:absolute;inset:0;min-height:0;padding:0;border:0;border-radius:24px;background:none;pointer-events:none}
+#zoom{position:absolute;inset:0;min-height:0;padding:0;border:0;border-radius:4px;background:none;pointer-events:none}
 .actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:24px 0 48px}
 .likes{display:flex;align-items:center}
 .buttons{position:relative;display:flex;gap:8px}
@@ -67,7 +68,7 @@ body{overflow-x:clip}
 .pager button:hover{color:var(--accent-dark)}
 .pager span{min-width:3.6em;text-align:center}
 @media (prefers-reduced-motion:reduce){.stack .polaroid{transition:none}}
-.polaroid{margin:0;padding:16px 16px 0;background:#fffefb;border:1px solid #e6e0d6;border-radius:4px;box-shadow:0 1px 2px rgba(36,30,23,.14),0 16px 40px rgba(36,30,23,.16)}
+.polaroid{margin:0;padding:16px 16px 0;}
 .polaroid[aria-hidden=true]{box-shadow:0 1px 4px rgba(36,30,23,.2)}
 .photo{position:relative}
 .photo::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),inset 0 1px 6px rgba(0,0,0,.28)}
