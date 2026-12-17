@@ -52,12 +52,25 @@ button svg,.button svg{width:20px;height:20px;fill:none;stroke:currentColor;stro
 .menu a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;text-decoration:none}
 .menu a:hover{background:var(--bg)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.polaroid{width:min(100%,380px);margin:0 auto;padding:16px 16px 0;background:#fffefb;border:1px solid #e6e0d6;border-radius:4px;box-shadow:0 1px 2px rgba(36,30,23,.14),0 16px 40px rgba(36,30,23,.16)}
+body{overflow-x:clip}
+.stack{display:grid;width:min(100%,380px);margin:0 auto;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.stack .polaroid{grid-area:1/1;transition:transform .45s cubic-bezier(.3,.8,.4,1)}
+.polaroid[data-pos="0"]{z-index:4}
+.polaroid[data-pos="1"]{z-index:3;transform:rotate(2.5deg)}
+.polaroid[data-pos="2"]{z-index:2;transform:rotate(-3.5deg)}
+.polaroid[data-pos="3"]{z-index:1;transform:rotate(5.5deg)}
+.pager{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pager button{width:48px;padding:0;justify-content:center;border:0;color:var(--ink)}
+.pager button:hover{color:var(--accent-dark)}
+.pager span{min-width:3.6em;text-align:center}
+@media (prefers-reduced-motion:reduce){.stack .polaroid{transition:none}}
+.polaroid{margin:0;padding:16px 16px 0;background:#fffefb;border:1px solid #e6e0d6;border-radius:4px;box-shadow:0 1px 2px rgba(36,30,23,.14),0 16px 40px rgba(36,30,23,.16)}
+.polaroid[aria-hidden=true]{box-shadow:0 1px 4px rgba(36,30,23,.2)}
 .photo{position:relative}
 .photo::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),inset 0 1px 6px rgba(0,0,0,.28)}
 .skiers{aspect-ratio:6/5;object-fit:cover;object-position:60% 50%}
 .polaroid figcaption{display:grid;place-items:center;height:78px;padding-bottom:6px;font-family:"Reenie Beanie","Bradley Hand","Segoe Print",cursive;font-size:2.6rem;line-height:1;color:#2346b5;white-space:nowrap;transform:rotate(-2deg)}
-.project{text-align:center;margin:24px 0 0;font-size:1.1rem;color:var(--muted)}
+.project{text-align:center;margin:20px 0 0;font-size:1.1rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -81,10 +94,31 @@ button svg,.button svg{width:20px;height:20px;fill:none;stroke:currentColor;stro
     </ul>
     </div>
   </div>
-  <figure class="polaroid">
-    <div class="photo"><img class="skiers" src="/little-lists/skier/two-young-skiers.jpg" width="1280" height="888" alt="Two young skiers in helmets, goggles and puffy jackets sitting side by side in the snow, one smiling and one holding up a red animal-face mitten."></div>
+  <section aria-label="Ski photos">
+  <div class="stack" id="stack">
+  <figure class="polaroid" data-pos="0">
+    <div class="photo"><img class="skiers" draggable="false" src="/little-lists/skier/two-young-skiers.jpg" width="1280" height="888" alt="Two young skiers in helmets, goggles and puffy jackets sitting side by side in the snow, one smiling and one holding up a red animal-face mitten."></div>
     <figcaption>Copper Mtn 2015</figcaption>
   </figure>
+  <figure class="polaroid" data-pos="1" aria-hidden="true">
+    <div class="photo"><img class="skiers" draggable="false" src="/little-lists/skier/spring-ski.jpg" width="1080" height="810" style="object-position:60% 50%" alt="Two smiling girls in sunglasses posing with a furry white snow monster mascot wearing flower leis and a grass skirt."></div>
+    <figcaption>Spring Ski</figcaption>
+  </figure>
+  <figure class="polaroid" data-pos="2" aria-hidden="true">
+    <div class="photo"><img class="skiers" draggable="false" src="/little-lists/skier/crazy-hair.jpg" width="1080" height="810" style="object-position:90% 50%" alt="A laughing young skier on a chairlift giving two thumbs up, her braids sticking out from under a white helmet."></div>
+    <figcaption>Crazy Hair</figcaption>
+  </figure>
+  <figure class="polaroid" data-pos="3" aria-hidden="true">
+    <div class="photo"><img class="skiers" draggable="false" src="/little-lists/skier/just-chillin.jpg" width="1080" height="763" style="object-position:78% 50%" alt="A young skier in a pink helmet lying on her stomach in the snow with her skis on, giving two thumbs up in front of snowy mountains."></div>
+    <figcaption>Just Chillin</figcaption>
+  </figure>
+  </div>
+  <div class="pager">
+    <button id="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    <span id="page" aria-live="polite">1 of 4</span>
+    <button id="next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+  </div>
+  </section>
   <p class="project">a little lists project</p>
 </main>
 <footer class="site-footer"><a class="brand" href="/" aria-label="Kelley Poturalski, home">KP</a></footer>
@@ -134,6 +168,43 @@ $("share").addEventListener("click", () => menu($("menu").hidden));
 $("menu").addEventListener("click", e => { if (e.target.closest("a")) menu(false); });
 document.addEventListener("click", e => { if (!e.target.closest(".buttons")) menu(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("menu").hidden) { menu(false); $("share").focus(); } });
+
+// Photo stack: the front photo slides out and tucks in behind the others, or the reverse.
+const photos = [...$("stack").children], still = matchMedia("(prefers-reduced-motion: reduce)");
+let front = 0;
+function flip(step, side = step){
+  const n = photos.length, next = (front + step + n) % n;
+  const mover = photos[step > 0 ? front : next];
+  front = next;
+  photos.forEach(p => { p.getAnimations().forEach(a => a instanceof CSSTransition || a.cancel()); p.style.transition = ""; });
+  mover.style.transition = "none";
+  photos.forEach((p, i) => {
+    const pos = (i - front + n) % n;
+    p.dataset.pos = pos;
+    pos ? p.setAttribute("aria-hidden", "true") : p.removeAttribute("aria-hidden");
+  });
+  $("page").textContent = (front + 1) + " of " + n;
+  if (still.matches) return;
+  const out = `translateX(${side * 72}%) rotate(${side * 9}deg)`, back = "rotate(5.5deg)";
+  const frames = [
+    {transform:"none", zIndex:9, offset:0, easing:"cubic-bezier(.4,0,.6,1)"},
+    {transform:out, zIndex:9, offset:.48},
+    {transform:out, zIndex:0, offset:.481, easing:"cubic-bezier(.3,.6,.4,1)"},
+    {transform:back, zIndex:0, offset:1}
+  ];
+  mover.animate(frames, {duration:560, direction: step > 0 ? "normal" : "reverse"});
+}
+$("next").addEventListener("click", () => flip(1));
+$("prev").addEventListener("click", () => flip(-1));
+let startX = null, swiped = false;
+$("stack").addEventListener("pointerdown", e => { startX = e.clientX; swiped = false; });
+$("stack").addEventListener("pointerup", e => {
+  const dx = startX === null ? 0 : e.clientX - startX;
+  startX = null;
+  if (Math.abs(dx) > 35) { swiped = true; dx < 0 ? flip(1, -1) : flip(-1, 1); }
+});
+$("stack").addEventListener("pointercancel", () => { startX = null; });
+$("stack").addEventListener("click", () => { swiped ? swiped = false : flip(1); });
 </script>
 </body>
 </html>
