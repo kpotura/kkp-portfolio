@@ -81,8 +81,10 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 .layouts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .layouts button{flex-direction:column;gap:12px;padding:18px 12px 14px;border-color:var(--line);border-radius:18px}
 .layouts button:hover{border-color:var(--ink);background:var(--bg)}
-.page{display:grid;place-content:center;gap:4px;width:min(100%,124px);aspect-ratio:8.5/11;padding:7px;background:#fff;box-shadow:0 0 0 1px var(--line),0 4px 12px rgba(36,30,23,.14)}
+.page{display:grid;align-content:center;gap:4px;width:min(100%,124px);aspect-ratio:8.5/11;padding:7px;background:#fff;box-shadow:0 0 0 1px var(--line),0 4px 12px rgba(36,30,23,.14)}
 .page.four{grid-template-columns:1fr 1fr}
+/* Backgrounds and no-pin marks, so browser extensions do not put a Save button on the print layouts. */
+.page i{display:block;aspect-ratio:720/922;background:url(/little-lists/skier/little-skiers-thumbnail.webp) 0 0/100% 100%}
 /* Every item is a checkbox laid over the picture, with its own hand-drawn check. */
 .board{position:relative;user-select:none;-webkit-user-select:none}
 .board button{position:absolute;min-height:0;padding:0;border:0;border-radius:8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -98,7 +100,7 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 @page{size:portrait;margin:.4in}
 @media print{
   html[data-print],html[data-print] body{background:#fff}
-  html[data-print] body>:not(#printout){display:none!important}
+  html[data-print] body>:not(#printout),html[data-print]>:not(head,body),html[data-print] #printout>:not(img){display:none!important}
   html[data-print] #printout{display:grid;gap:.3in}
   html[data-print="4"] #printout{grid-template-columns:1fr 1fr}
   #printout img{break-inside:avoid}
@@ -206,8 +208,8 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
     <button id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="layouts">
-    <button type="button" data-copies="1"><span class="page"><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt=""></span>1 per page</button>
-    <button type="button" data-copies="4"><span class="page four"><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt=""><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt=""><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt=""><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt=""></span>4 per page</button>
+    <button type="button" data-copies="1"><span class="page"><i></i></span>1 per page</button>
+    <button type="button" data-copies="4"><span class="page four"><i></i><i></i><i></i><i></i></span>4 per page</button>
   </div>
 </dialog>
 <div id="printout" aria-hidden="true"></div>
@@ -295,7 +297,12 @@ layouts.addEventListener("click", async e => {
   if (!full.complete) await full.decode().catch(() => {});
   if (!layouts.open) return;
   const copies = Number(choice.dataset.copies);
-  $("printout").replaceChildren(...Array.from({length: copies}, () => Object.assign(new Image(), {src: SHEET, alt: ""})));
+  $("printout").replaceChildren(...Array.from({length: copies}, () => {
+    const sheet = Object.assign(new Image(), {src: SHEET, alt: ""});
+    sheet.setAttribute("data-pin-nopin", "true");
+    sheet.setAttribute("nopin", "nopin");
+    return sheet;
+  }));
   await Promise.all([...$("printout").children].map(i => i.complete || i.decode().catch(() => {})));
   document.documentElement.dataset.print = copies;
   layouts.close();
