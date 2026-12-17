@@ -7,7 +7,11 @@
 <meta name="description" content="A picture packing list for little skiers: pack it up, put it on, and before we go.">
 <meta property="og:title" content="Little Skiers Packing List">
 <meta property="og:description" content="A picture packing list for little skiers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.kelleypoturalski.com/little-lists/skier">
 <meta property="og:image" content="https://www.kelleypoturalski.com/little-lists/skier/little-skiers-packing-list.png">
+<meta property="og:image:width" content="1108">
+<meta property="og:image:height" content="1419">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -38,7 +42,7 @@ img{display:block;width:100%;height:auto}
 .actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:6px 0 48px}
 .likes{display:flex;align-items:center}
 .buttons{position:relative;display:flex;gap:8px}
-button,.menu a{font:inherit;font-weight:700;color:inherit;cursor:pointer}
+button,.ways a{font:inherit;font-weight:700;color:inherit;cursor:pointer}
 button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;text-decoration:none;border:1px solid var(--ink);border-radius:999px;background:transparent}
 button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #like{width:48px;height:48px;padding:0;justify-content:center;border:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -56,9 +60,6 @@ button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;s
 #like[aria-pressed=true] svg{fill:var(--accent);stroke:var(--accent)}
 #share{background:var(--ink);color:#fff}
 #count{min-width:3.4em;margin-left:4px;color:var(--muted);font-variant-numeric:tabular-nums}
-.menu{position:absolute;top:calc(100% + 8px);right:0;z-index:20;width:180px;padding:8px;margin:0;list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 50px rgba(36,30,23,.18)}
-.menu a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;text-decoration:none}
-.menu a:hover{background:var(--bg)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 html,body{overflow-x:clip}
 .stack{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);width:min(100%,380px);margin:0 auto;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -84,7 +85,7 @@ dialog{width:min(calc(100% - 40px),420px);padding:24px;border:1px solid var(--li
 dialog::backdrop{background:rgba(32,33,31,.5)}
 .dialog-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
 dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;line-height:1.1;letter-spacing:-.02em;margin:0}
-#close{width:48px;flex:none;margin:-8px -12px -8px 0;padding:0;justify-content:center;border:0}
+.close{width:48px;flex:none;margin:-8px -12px -8px 0;padding:0;justify-content:center;border:0}
 .layouts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .layouts button{flex-direction:column;gap:12px;padding:18px 12px 14px;border-color:var(--line);border-radius:18px}
 .layouts button:hover{border-color:var(--ink);background:var(--bg)}
@@ -94,6 +95,16 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 .page i{position:relative;display:block;aspect-ratio:720/922;background:url(/little-lists/skier/little-skiers-thumbnail.webp) 0 0/100% 100%}
 .page i::after{content:"www.LittleLists.fun";color:rgb(11 11 11/.3);position:absolute;left:50%;top:98.5%;font-size:12px;font-style:normal;font-weight:700;line-height:1;white-space:nowrap;transform:translateX(-50%) scale(.46);transform-origin:50% 0}
 .page.four i::after{transform:translateX(-50%) scale(.23)}
+.preview{display:grid;place-items:center;margin-bottom:20px;padding:14px;background:#fdfdfd;border:1px solid var(--line);border-radius:18px}
+.preview img{display:block;width:auto;max-width:100%;height:min(300px,38vh,100vh - 270px);aspect-ratio:720/922}
+.ways{display:flex;flex-wrap:wrap;justify-content:center;row-gap:12px;margin:0 -10px}
+.ways a,.ways button{flex:0 0 20%;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0;padding:0;border:0;border-radius:14px;font-size:.82rem;font-weight:500;line-height:1.3;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.ways span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--bg);transition:background .15s}
+@media (hover:hover){.ways a:hover span,.ways button:hover span{background:var(--line)}}
+.ways svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ways .solid{fill:currentColor;stroke:none}
+.ways #copy.copied span{background:#18a545;color:#fff}
+@media (max-width:359px){.ways a,.ways button{flex-basis:33.3%}}
 /* Enlarged list: always fits the window. The controls sit beside it on wide screens and above it on narrow ones. */
 #large{--bar:72px;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fdfdfd;overflow:hidden}
 #large[open]{animation:grow .22s ease-out}
@@ -165,11 +176,7 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
     </div>
     <div class="buttons">
     <button id="print" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5V3.5h10v5M7 17H5a2 2 0 0 1-2-2v-4.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-2M7 13.5h10v7H7z"/></svg>Print</button>
-    <button id="share" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v8h14v-8"/></svg>Share</button>
-    <ul class="menu" id="menu" hidden>
-      <li><a id="email" href="#">Email</a></li>
-      <li><a id="text" href="#">Text</a></li>
-    </ul>
+    <button id="share" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v8h14v-8"/></svg>Share</button>
     </div>
   </div>
   <section aria-label="Ski photos">
@@ -238,11 +245,26 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 <dialog id="layouts" aria-labelledby="layouts-title">
   <div class="dialog-top">
     <h2 id="layouts-title">Choose a layout</h2>
-    <button id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="layouts">
     <button type="button" data-copies="1"><span class="page"><i></i></span>1 per page</button>
     <button type="button" data-copies="4"><span class="page four"><i></i><i></i><i></i><i></i></span>4 per page</button>
+  </div>
+</dialog>
+<dialog id="sharing" aria-labelledby="sharing-title">
+  <div class="dialog-top">
+    <h2 id="sharing-title">Share the list</h2>
+    <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="preview"><img src="/little-lists/skier/little-skiers-thumbnail.webp" width="720" height="922" alt="Little Skiers Packing List" data-pin-nopin="true" nopin="nopin"></div>
+  <!-- LinkedIn, Pinterest and Reddit icons: Font Awesome Free (fontawesome.com), CC BY 4.0 -->
+  <div class="ways">
+    <button id="copy" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/></svg></span><b id="copy-label" role="status" style="font-weight:inherit">Copy link</b></button>
+    <a id="linkedin" href="#" target="_blank" rel="noopener"><span><svg class="solid" aria-hidden="true" viewBox="0 0 448 512"><path d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></svg></span>LinkedIn</a>
+    <a id="pinterest" href="#" target="_blank" rel="noopener"><span><svg class="solid" aria-hidden="true" viewBox="0 0 384 512"><path d="M204 6.5c-102.6 0-204 68.4-204 179.1 0 70.4 39.6 110.4 63.6 110.4 9.9 0 15.6-27.6 15.6-35.4 0-9.3-23.7-29.1-23.7-67.8 0-80.4 61.2-137.4 140.4-137.4 68.1 0 118.5 38.7 118.5 109.8 0 53.1-21.3 152.7-90.3 152.7-24.9 0-46.2-18-46.2-43.8 0-37.8 26.4-74.4 26.4-113.4 0-66.2-93.9-54.2-93.9 25.8 0 16.8 2.1 35.4 9.6 50.7-13.8 59.4-42 147.9-42 209.1 0 18.9 2.7 37.5 4.5 56.4 3.4 3.8 1.7 3.4 6.9 1.5 50.4-69 48.6-82.5 71.4-172.8 12.3 23.4 44.1 36 69.3 36 106.2 0 153.9-103.5 153.9-196.8 0-99.3-85.8-164.1-180-164.1z"/></svg></span>Pinterest</a>
+    <a id="reddit" href="#" target="_blank" rel="noopener"><span><svg class="solid" aria-hidden="true" viewBox="0 0 512 512"><path d="M373 138.6c-25.2 0-46.3-17.5-51.9-41-30.6 4.3-54.2 30.7-54.2 62.4l0 .2c47.4 1.8 90.6 15.1 124.9 36.3 12.6-9.7 28.4-15.5 45.5-15.5 41.3 0 74.7 33.4 74.7 74.7 0 29.8-17.4 55.5-42.7 67.5-2.4 86.8-97 156.6-213.2 156.6S45.5 410.1 43 323.4c-25.4-11.9-43-37.7-43-67.7 0-41.3 33.4-74.7 74.7-74.7 17.2 0 33 5.8 45.7 15.6 34-21.1 76.8-34.4 123.7-36.4l0-.3c0-44.3 33.7-80.9 76.8-85.5 4.9-24.2 26.3-42.4 52.1-42.4 29.4 0 53.3 23.9 53.3 53.3s-23.9 53.3-53.3 53.3zM157.5 255.3c-20.9 0-38.9 20.8-40.2 47.9s17.1 38.1 38 38.1 36.6-9.8 37.8-36.9-14.7-49.1-35.7-49.1l.1 0zM395 303.1c-1.2-27.1-19.2-47.9-40.2-47.9s-36.9 22-35.7 49.1 16.9 36.9 37.8 36.9 39.3-11 38-38.1l.1 0zm-60.1 70.8c1.5-3.6-1-7.7-4.9-8.1-23-2.3-47.9-3.6-73.8-3.6s-50.8 1.3-73.8 3.6c-3.9 .4-6.4 4.5-4.9 8.1 12.9 30.8 43.3 52.4 78.7 52.4s65.8-21.6 78.7-52.4z"/></svg></span>Reddit</a>
+    <a id="download" href="/little-lists/skier/little-skiers-packing-list.png" download="little-skiers-packing-list.png"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11.5M7 11l5 5 5-5M5 20h14"/></svg></span>Download</a>
   </div>
 </dialog>
 <div id="printout" aria-hidden="true"></div>
@@ -341,13 +363,17 @@ showChecks();
 if (checked.size) saveChecks();
 
 $("print").addEventListener("click", () => { full.src ||= SHEET; layouts.showModal(); });
-$("close").addEventListener("click", () => layouts.close());
+// The Print and Share dialogs close with the X, Esc or a click outside.
+const sharing = $("sharing");
+[layouts, sharing].forEach(box => {
+  box.querySelector(".close").addEventListener("click", () => box.close());
+  box.addEventListener("click", e => {
+    if (e.target !== box) return;
+    const r = box.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) box.close();
+  });
+});
 layouts.addEventListener("click", async e => {
-  if (e.target === layouts) {
-    const box = layouts.getBoundingClientRect();
-    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) layouts.close();
-    return;
-  }
   const choice = e.target.closest("[data-copies]");
   if (!choice) return;
   if (!full.complete) await full.decode().catch(() => {});
@@ -367,14 +393,30 @@ layouts.addEventListener("click", async e => {
   window.print();
 });
 const link = location.href.split(/[?#]/)[0];
-const message = "Little Skiers Packing List: " + link;
-$("email").href = "mailto:?subject=" + encodeURIComponent("Little Skiers Packing List") + "&body=" + encodeURIComponent(message);
-$("text").href = "sms:?&body=" + encodeURIComponent(message);
-function menu(open){ $("menu").hidden = !open; $("share").setAttribute("aria-expanded", open); }
-$("share").addEventListener("click", () => menu($("menu").hidden));
-$("menu").addEventListener("click", e => { if (e.target.closest("a")) menu(false); });
-document.addEventListener("click", e => { if (!e.target.closest(".buttons")) menu(false); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("menu").hidden) { menu(false); $("share").focus(); } });
+const title = "Little Skiers Packing List", q = encodeURIComponent;
+$("linkedin").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + q(link);
+$("pinterest").href = `https://www.pinterest.com/pin/create/button/?url=${q(link)}&media=${q(new URL(SHEET, link).href)}&description=${q(title)}`;
+$("reddit").href = `https://www.reddit.com/submit?url=${q(link)}&title=${q(title)}`;
+let copyTimer;
+function copied(label){
+  clearTimeout(copyTimer);
+  $("copy").classList.toggle("copied", label === "Copied!");
+  $("copy-label").textContent = label;
+  if (label !== "Copy link") copyTimer = setTimeout(copied, 2000, "Copy link");
+}
+$("share").addEventListener("click", () => { copied("Copy link"); sharing.showModal(); });
+$("copy").addEventListener("click", async () => {
+  let ok = true;
+  try { await navigator.clipboard.writeText(link); }
+  catch { // older browsers
+    const field = Object.assign(document.createElement("textarea"), {value: link, readOnly: true});
+    field.style.cssText = "position:fixed;opacity:0";
+    sharing.append(field); field.select();
+    ok = document.execCommand("copy");
+    field.remove(); $("copy").focus();
+  }
+  copied(ok ? "Copied!" : "Try again");
+});
 
 // Photo stack: the front photo slides out and tucks in behind the others, or the reverse.
 const photos = [...$("stack").children], still = matchMedia("(prefers-reduced-motion: reduce)");
