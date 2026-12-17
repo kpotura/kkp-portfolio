@@ -93,8 +93,8 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 .page.four{grid-template-columns:1fr 1fr}
 /* Backgrounds and no-pin marks, so browser extensions do not put a Save button on the print layouts. */
 .page i{position:relative;display:block;aspect-ratio:720/922;background:url(/little-lists/skier/little-skiers-thumbnail.webp) 0 0/100% 100%}
-.page i::after{content:"www.LittleLists.fun";color:rgb(11 11 11/.3);position:absolute;left:50%;top:98.5%;font-size:12px;font-style:normal;font-weight:700;line-height:1;white-space:nowrap;transform:translateX(-50%) scale(.46);transform-origin:50% 0}
-.page.four i::after{transform:translateX(-50%) scale(.23)}
+.page i::after{content:"www.LittleLists.fun";color:rgb(11 11 11/.3);position:absolute;left:50%;top:98.5%;font-size:12px;font-style:normal;font-weight:400;line-height:1;white-space:nowrap;transform:translateX(-50%) scale(.4);transform-origin:50% 0}
+.page.four i::after{transform:translateX(-50%) scale(.18)}
 .preview{display:grid;place-items:center;margin-bottom:20px;padding:14px;background:#fdfdfd;border:1px solid var(--line);border-radius:18px}
 .preview img{display:block;width:auto;max-width:100%;height:min(300px,38vh,100vh - 270px);aspect-ratio:720/922}
 .ways{display:flex;flex-wrap:wrap;justify-content:center;row-gap:12px;margin:0 -10px}
@@ -134,8 +134,8 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
   html[data-print="4"] #printout{grid-template-columns:1fr 1fr}
   .copy{break-inside:avoid}
   /* The address tucks up into the blank strip at the bottom of the picture, so everything still fits one page. */
-  .copy a{display:block;margin-top:-.1in;text-align:center;font-size:16pt;font-weight:700;line-height:1.2;color:rgb(11 11 11/.3);-webkit-print-color-adjust:exact;print-color-adjust:exact;text-decoration:none}
-  html[data-print="4"] .copy a{margin-top:-.03in;font-size:9pt}
+  .copy a{display:block;margin-top:-.1in;text-align:center;font-size:14pt;font-weight:400;line-height:1.2;color:rgb(11 11 11/.3);-webkit-print-color-adjust:exact;print-color-adjust:exact;text-decoration:none}
+  html[data-print="4"] .copy a{margin-top:-.03in;font-size:7pt}
 }
 /* The KP mark is a snow globe: it shakes, then snows. */
 #globe{position:relative;overflow:hidden}
@@ -264,7 +264,7 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
     <a id="linkedin" href="#" target="_blank" rel="noopener"><span><svg class="solid" aria-hidden="true" viewBox="0 0 448 512"><path d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></svg></span>LinkedIn</a>
     <a id="pinterest" href="#" target="_blank" rel="noopener"><span><svg class="solid" aria-hidden="true" viewBox="0 0 384 512"><path d="M204 6.5c-102.6 0-204 68.4-204 179.1 0 70.4 39.6 110.4 63.6 110.4 9.9 0 15.6-27.6 15.6-35.4 0-9.3-23.7-29.1-23.7-67.8 0-80.4 61.2-137.4 140.4-137.4 68.1 0 118.5 38.7 118.5 109.8 0 53.1-21.3 152.7-90.3 152.7-24.9 0-46.2-18-46.2-43.8 0-37.8 26.4-74.4 26.4-113.4 0-66.2-93.9-54.2-93.9 25.8 0 16.8 2.1 35.4 9.6 50.7-13.8 59.4-42 147.9-42 209.1 0 18.9 2.7 37.5 4.5 56.4 3.4 3.8 1.7 3.4 6.9 1.5 50.4-69 48.6-82.5 71.4-172.8 12.3 23.4 44.1 36 69.3 36 106.2 0 153.9-103.5 153.9-196.8 0-99.3-85.8-164.1-180-164.1z"/></svg></span>Pinterest</a>
     <a id="reddit" href="#" target="_blank" rel="noopener"><span><svg class="solid" aria-hidden="true" viewBox="0 0 512 512"><path d="M373 138.6c-25.2 0-46.3-17.5-51.9-41-30.6 4.3-54.2 30.7-54.2 62.4l0 .2c47.4 1.8 90.6 15.1 124.9 36.3 12.6-9.7 28.4-15.5 45.5-15.5 41.3 0 74.7 33.4 74.7 74.7 0 29.8-17.4 55.5-42.7 67.5-2.4 86.8-97 156.6-213.2 156.6S45.5 410.1 43 323.4c-25.4-11.9-43-37.7-43-67.7 0-41.3 33.4-74.7 74.7-74.7 17.2 0 33 5.8 45.7 15.6 34-21.1 76.8-34.4 123.7-36.4l0-.3c0-44.3 33.7-80.9 76.8-85.5 4.9-24.2 26.3-42.4 52.1-42.4 29.4 0 53.3 23.9 53.3 53.3s-23.9 53.3-53.3 53.3zM157.5 255.3c-20.9 0-38.9 20.8-40.2 47.9s17.1 38.1 38 38.1 36.6-9.8 37.8-36.9-14.7-49.1-35.7-49.1l.1 0zM395 303.1c-1.2-27.1-19.2-47.9-40.2-47.9s-36.9 22-35.7 49.1 16.9 36.9 37.8 36.9 39.3-11 38-38.1l.1 0zm-60.1 70.8c1.5-3.6-1-7.7-4.9-8.1-23-2.3-47.9-3.6-73.8-3.6s-50.8 1.3-73.8 3.6c-3.9 .4-6.4 4.5-4.9 8.1 12.9 30.8 43.3 52.4 78.7 52.4s65.8-21.6 78.7-52.4z"/></svg></span>Reddit</a>
-    <a id="download" href="/little-lists/skier/little-skiers-packing-list.png" download="little-skiers-packing-list.png"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11.5M7 11l5 5 5-5M5 20h14"/></svg></span>Download</a>
+    <a id="download" href="/little-lists/skier/little-skiers-packing-list-download.png" download="little-skiers-packing-list.png"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11.5M7 11l5 5 5-5M5 20h14"/></svg></span>Download</a>
   </div>
 </dialog>
 <div id="printout" aria-hidden="true"></div>
