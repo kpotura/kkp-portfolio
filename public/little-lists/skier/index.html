@@ -134,6 +134,7 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 #clear,#shrink{z-index:3}
 #car{position:absolute;left:0;top:0;height:auto;aspect-ratio:204/128;overflow:visible;transform-origin:0 0;will-change:transform}
 #car .wheel{transform-box:fill-box;transform-origin:50% 50%}
+#car *{vector-effect:non-scaling-stroke}
 #car.spin .wheel{animation:spin .4s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 #letsgo{position:absolute;left:0;right:0;top:50%;margin:0;transform:translateY(-50%);text-align:center;font-family:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;font-size:clamp(4rem,19vw,9.5rem);line-height:1;letter-spacing:.01em;color:#18a545;-webkit-text-stroke:.06em var(--ink);paint-order:stroke fill;text-shadow:.05em .06em 0 var(--ink);opacity:0}
@@ -271,7 +272,7 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
     <svg id="car" viewBox="0 0 204 128" aria-hidden="true">
     <g fill="none" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
     <g class="body">
-    <path d="M50 37h84v8H50z" fill="#1d1d1f"/>
+    <path d="M53 38h78v6H53z" fill="#1d1d1f"/>
     <path d="M48 36q-9 0-9-7 0-6 7-10q9-5 26-6h46q19 0 25 7q5 4 5 9 0 7-9 7z" fill="#fff"/>
     <path d="M52 30h86" stroke="#cfe6f7" stroke-width="4"/>
     <path d="M21 105h-3a7 7 0 0 1-7-7V80q0-6 3-10l13-19q4-6 11-6h95q6 0 10 5l19 23 19 3q9 1 9 10v11a7 7 0 0 1-7 7h-2" fill="#fff"/>
@@ -427,6 +428,12 @@ async function celebrate(){
   // the car is drawn at its finished size and drives along the bottom, above "Back to my list"
   const Wb = Math.min(box.width * .34, 190), yb = box.height - Wb * 128 / 204 - 112;
   car.style.width = Wb + "px";
+  // line weight matches the illustration on this screen: its lines are 6 px on the 1108 px drawing
+  const line = 6 * large.querySelector(".board").getBoundingClientRect().width / 1108;
+  car.querySelectorAll("path,rect,circle").forEach(el => {
+    const own = el.closest("[stroke-width]").getAttribute("stroke-width"); // 7 for outlines, less for details
+    el.style.strokeWidth = (own / 7 * line).toFixed(2) + "px";
+  });
   party.hidden = false;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const play = (el, frames, opts) => { const a = el.animate(frames, {fill: "both", ...opts}); partying.push(a); return a; };
