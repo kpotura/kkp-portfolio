@@ -76,6 +76,9 @@ html,body{overflow-x:clip}
 .polaroid[data-pos="2"]{z-index:2;transform:rotate(-3.5deg)}
 .polaroid[data-pos="3"]{z-index:1;transform:rotate(5.5deg)}
 .pager{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* Hidden: tap or swipe the photos instead. Still there for keyboards and screen readers, and shows while a keyboard is on it. */
+.pager:not(:focus-within){position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+section[aria-labelledby="team"]{position:relative;padding-bottom:28px}
 .pager button{width:48px;padding:0;justify-content:center;border:0;color:var(--ink)}
 .pager button:hover{color:var(--accent-dark)}
 .pager span{min-width:3.6em;text-align:center}
