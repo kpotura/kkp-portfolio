@@ -23,6 +23,12 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6}
+/* Snow photo behind the page; fixed so the page scrolls over it (a fixed layer also works on iPhone) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#eef1f4 url(/little-lists/skier/snow.webp) 50% 50%/cover no-repeat;pointer-events:none}
+@media (max-width:700px){body::before{background-image:url(/little-lists/skier/snow-small.webp)}}
+@media print{body::before{display:none}}
+/* Gray text stays readable over the shadowed snow */
+main .tagline,#count,#page,.project{color:#4a4843;text-shadow:0 0 6px rgba(255,255,255,.95),0 0 14px rgba(255,255,255,.8)}
 .site-footer{display:grid;place-items:center;padding:0 20px 56px}
 .brand{width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:700;letter-spacing:-.04em;color:inherit}
 main{width:min(calc(100% - 40px),640px);margin:0 auto;padding:56px 0 40px}
