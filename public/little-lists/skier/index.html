@@ -44,8 +44,7 @@ img{display:block;width:100%;height:auto}
 #clear-here:hover{color:var(--accent-dark)}
 .actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:6px 0 48px}
 .likes{display:flex;align-items:center}
-.buttons{position:absolute;z-index:5;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:flex;gap:8px}
-@media (max-width:639px){main{padding-top:84px!important}}
+.buttons{position:relative;display:flex;gap:8px}
 button,.ways a{font:inherit;font-weight:700;color:inherit;cursor:pointer}
 button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;text-decoration:none;border:1px solid var(--ink);border-radius:999px;background:transparent}
 button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -66,6 +65,7 @@ button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;s
 #count{min-width:3.4em;margin-left:4px;color:var(--muted);font-variant-numeric:tabular-nums}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 html,body{overflow-x:clip}
+.team{margin:0 0 22px;text-align:center;font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(1.6rem,5vw,2rem);line-height:1.15;letter-spacing:-.02em}
 .stack{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);width:min(100%,380px);margin:0 auto;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .stack .polaroid{grid-area:1/1;transition:transform .45s cubic-bezier(.3,.8,.4,1)}
 .polaroid[data-pos="0"]{z-index:4}
@@ -161,11 +161,6 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 </style>
 </head>
 <body>
-<!-- Print and Share sit in the top-right corner of the page -->
-  <div class="buttons" role="group" aria-label="Print or share the list">
-  <button id="print" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5V3.5h10v5M7 17H5a2 2 0 0 1-2-2v-4.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-2M7 13.5h10v7H7z"/></svg>Print</button>
-  <button id="share" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v8h14v-8"/></svg>Share</button>
-  </div>
 <main>
   <h1>Little Skiers Packing List</h1>
   <p class="tagline">Because skiing’s fun once you get there.</p>
@@ -184,8 +179,13 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
     <button id="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.1-8.5 11.2-8.5 11.2Z"/></svg></button>
     <span id="count" role="status">0 likes</span>
     </div>
+    <div class="buttons">
+    <button id="print" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5V3.5h10v5M7 17H5a2 2 0 0 1-2-2v-4.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-2M7 13.5h10v7H7z"/></svg>Print</button>
+    <button id="share" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v8h14v-8"/></svg>Share</button>
+    </div>
   </div>
-  <section aria-label="Ski photos">
+  <section aria-labelledby="team">
+  <h2 class="team" id="team">Test Team</h2>
   <div class="stack" id="stack">
   <figure class="polaroid" data-pos="0">
     <div class="photo"><img class="skiers" draggable="false" src="/little-lists/skier/two-young-skiers.jpg" width="1080" height="900" alt="Two young skiers in helmets, goggles and puffy jackets sitting side by side in the snow, one smiling and one holding up a red animal-face mitten."></div>
