@@ -42,7 +42,8 @@ img{display:block;width:100%;height:auto}
 #clear-here:hover{color:var(--accent-dark)}
 .actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:6px 0 48px}
 .likes{display:flex;align-items:center}
-.buttons{position:relative;display:flex;gap:8px}
+.buttons{position:absolute;z-index:5;top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));display:flex;gap:8px}
+@media (max-width:639px){main{padding-top:84px!important}}
 button,.ways a{font:inherit;font-weight:700;color:inherit;cursor:pointer}
 button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;text-decoration:none;border:1px solid var(--ink);border-radius:999px;background:transparent}
 button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -158,6 +159,11 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 </style>
 </head>
 <body>
+<!-- Print and Share sit in the top-left corner of the page -->
+  <div class="buttons" role="group" aria-label="Print or share the list">
+  <button id="print" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5V3.5h10v5M7 17H5a2 2 0 0 1-2-2v-4.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-2M7 13.5h10v7H7z"/></svg>Print</button>
+  <button id="share" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v8h14v-8"/></svg>Share</button>
+  </div>
 <main>
   <h1>Little Skiers Packing List</h1>
   <p class="tagline">Because skiing’s fun once you get there.</p>
@@ -176,10 +182,6 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
     <div class="likes">
     <button id="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.1-8.5 11.2-8.5 11.2Z"/></svg></button>
     <span id="count" role="status">0 likes</span>
-    </div>
-    <div class="buttons">
-    <button id="print" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5V3.5h10v5M7 17H5a2 2 0 0 1-2-2v-4.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-2M7 13.5h10v7H7z"/></svg>Print</button>
-    <button id="share" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v8h14v-8"/></svg>Share</button>
     </div>
   </div>
   <section aria-label="Ski photos">
