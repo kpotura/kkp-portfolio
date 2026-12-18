@@ -25,7 +25,8 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6}
-.site-footer{display:grid;place-items:center;padding:0 20px 56px}
+.kp{display:grid;place-items:center;margin-top:28px}
+.terms{margin-bottom:56px!important}
 .brand{width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:700;letter-spacing:-.04em;color:inherit}
 main{width:min(calc(100% - 40px),640px);margin:0 auto;padding:56px 0 40px}
 h1{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.02;letter-spacing:-.03em;text-align:center;text-wrap:balance;margin:0 0 12px}
@@ -257,10 +258,10 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
     <button id="next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
   </div>
   </section>
+  <div class="kp"><a class="brand" id="globe" href="/" aria-label="Kelley Poturalski, home">KP<svg class="snow" viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="-3" r="1.8" style="--d:0.35s;--x:3px"/><circle cx="12" cy="-3" r="1.8" style="--d:0.8s;--x:3px"/><circle cx="16" cy="-3" r="1.8" style="--d:0.2s;--x:-4px"/><circle cx="20" cy="-3" r="1.5" style="--d:1.15s;--x:-3px"/><circle cx="24" cy="-3" r="1.8" style="--d:0.5s;--x:-4px"/><circle cx="28" cy="-3" r="1.2" style="--d:0.95s;--x:-4px"/><circle cx="32" cy="-3" r="1.5" style="--d:0.3s;--x:4px"/><circle cx="36" cy="-3" r="1.2" style="--d:0.7s;--x:4px"/><circle cx="14" cy="-3" r="1.8" style="--d:1.5s;--x:-4px"/><circle cx="22" cy="-3" r="1.8" style="--d:1.35s;--x:-3px"/><circle cx="30" cy="-3" r="1.2" style="--d:1.6s;--x:-3px"/><circle cx="18" cy="-3" r="1.5" style="--d:1.8s;--x:3px"/></svg></a></div>
   <p class="project">a little lists project</p>
   <p class="terms">© 2026 Kelley Poturalski. Free for personal use. For ski school, resort or other commercial use, please <a href="mailto:kkpdenver@gmail.com?subject=Little%20Skiers%20Packing%20List">get in touch</a>.</p>
 </main>
-<footer class="site-footer"><a class="brand" id="globe" href="/" aria-label="Kelley Poturalski, home">KP<svg class="snow" viewBox="0 0 44 44" aria-hidden="true"><circle cx="8" cy="-3" r="1.8" style="--d:0.35s;--x:3px"/><circle cx="12" cy="-3" r="1.8" style="--d:0.8s;--x:3px"/><circle cx="16" cy="-3" r="1.8" style="--d:0.2s;--x:-4px"/><circle cx="20" cy="-3" r="1.5" style="--d:1.15s;--x:-3px"/><circle cx="24" cy="-3" r="1.8" style="--d:0.5s;--x:-4px"/><circle cx="28" cy="-3" r="1.2" style="--d:0.95s;--x:-4px"/><circle cx="32" cy="-3" r="1.5" style="--d:0.3s;--x:4px"/><circle cx="36" cy="-3" r="1.2" style="--d:0.7s;--x:4px"/><circle cx="14" cy="-3" r="1.8" style="--d:1.5s;--x:-4px"/><circle cx="22" cy="-3" r="1.8" style="--d:1.35s;--x:-3px"/><circle cx="30" cy="-3" r="1.2" style="--d:1.6s;--x:-3px"/><circle cx="18" cy="-3" r="1.5" style="--d:1.8s;--x:3px"/></svg></a></footer>
 <dialog id="large" aria-label="Packing list to check off">
   <div class="stage">
     <div class="board">
