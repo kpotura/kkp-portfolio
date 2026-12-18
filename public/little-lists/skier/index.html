@@ -399,7 +399,7 @@ function showChecks(){
 function saveChecks(){
   document.cookie = `skier_checks=${[...checked].join(".")}; path=/little-lists/skier; max-age=${checked.size ? 31536000 : 0}; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
 }
-// Clear all turns into Undo for 8 seconds, in case a little hand taps it by mistake.
+// Clear all turns into Undo for 5 seconds, in case a little hand taps it by mistake.
 let cleared = null, undoTimer;
 function forgetUndo(){ clearTimeout(undoTimer); cleared = null; }
 // All packed: everything fades to white, the car from the Pack it up badge grows, drives off,
@@ -486,7 +486,7 @@ function clearChecks(button){
   } else {
     cleared = new Set(checked);
     checked.clear();
-    undoTimer = setTimeout(() => { forgetUndo(); showChecks(); }, 8000);
+    undoTimer = setTimeout(() => { forgetUndo(); showChecks(); }, 5000);
   }
   showChecks(); saveChecks();
   $(button.hidden ? "shrink" : button.id).focus({preventScroll: true});
