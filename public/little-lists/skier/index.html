@@ -70,7 +70,6 @@ button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;s
 #count{min-width:3.4em;margin-left:4px;color:var(--muted);font-variant-numeric:tabular-nums}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 html,body{overflow-x:clip}
-.team{margin:0 0 22px;text-align:center;font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(1.6rem,5vw,2rem);line-height:1.15;letter-spacing:-.02em}
 .stack{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);width:min(100%,380px);margin:0 auto;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .stack .polaroid{grid-area:1/1;transition:transform .45s cubic-bezier(.3,.8,.4,1)}
 .polaroid[data-pos="0"]{z-index:4}
@@ -207,8 +206,7 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
       </div>
     </div>
   </div>
-  <section aria-labelledby="team">
-  <h2 class="team" id="team">Test Team</h2>
+  <section aria-label="Ski photos">
   <div class="stack" id="stack">
   <figure class="polaroid" data-pos="0">
     <div class="photo"><img class="skiers" draggable="false" src="/little-lists/skier/two-young-skiers.jpg" width="1080" height="900" alt="Two young skiers in helmets, goggles and puffy jackets sitting side by side in the snow, one smiling and one holding up a red animal-face mitten."></div>
