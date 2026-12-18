@@ -124,6 +124,8 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 .board{position:relative;flex:none;width:min(100vw,(100vh - var(--bar))*1108/1419);width:min(100vw,(100dvh - var(--bar))*1108/1419);aspect-ratio:1108/1419}
 @media (min-aspect-ratio:5/4){#large{--bar:0px}}
 .board img{background:url(/little-lists/skier/little-skiers-thumbnail.webp) 0 0/100% 100%}
+.board .shake{position:absolute;pointer-events:none}
+.board .shake img{position:absolute;inset:0;width:100%;height:100%;max-width:none;background:none}
 .board .section{border-radius:50%!important}
 /* hover tints the badge's colors but leaves its white parts white (color-burn keeps white as white) */
 @media (hover:hover){.board .section:hover{background:rgb(24 165 69/.22);mix-blend-mode:color-burn}}
@@ -253,6 +255,8 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
   <div class="stage">
     <div class="board">
       <img id="large-image" width="1108" height="1419" alt="Illustrated ski packing list. Each item can be checked off.">
+      <!-- the title sign, lifted out of the drawing so it can give a little shake when the list opens -->
+      <div class="shake" style="left:33.03%;top:8.03%;width:33.94%;height:11.13%"><img src="/little-lists/skier/shake-sign-cover.png" alt=""><img class="part" src="/little-lists/skier/shake-sign.png" alt=""></div>
       <!-- Tapping a section badge checks everything in it, or unchecks it all if it is already done -->
       <button class="section" type="button" data-items="helmet goggles mask chapstick jacket pass gloves pants boots skis water snacks" aria-label="Pack it up: check or uncheck everything in this section" style="left:4.06%;top:18.68%;width:21.21%;height:17.27%"></button><button class="section" type="button" data-items="top underwear leggings socks fleece sunscreen hat mittens" aria-label="Put it on: check or uncheck everything in this section" style="left:2.26%;top:56.73%;width:23.01%;height:18.32%"></button><button class="section" type="button" data-items="breakfast snowboots teeth toots" aria-label="Before we go: check or uncheck everything in this section" style="left:1.99%;top:79.99%;width:23.29%;height:18.32%"></button>
       <!-- Tapping the drawing itself checks the item too, so pre-readers can find it -->
@@ -391,13 +395,32 @@ $("list").addEventListener("click", e => {
   $("large-image").src ||= SHEET;
   large.classList.toggle("tapped", e.detail > 0); // no focus ring when opened by touch or mouse
   large.showModal();
+  shakeSign();
   spot = scrollY;
   history.scrollRestoration = "manual"; // the browser can restore an outdated position, so keep our own
   history.pushState({enlarged: true}, "");
 });
+// Once the list is open, the title sign gives a small shake, like it's excited to go.
+let shaking = null;
+async function shakeSign(){
+  shaking?.cancel();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const sign = large.querySelector(".shake .part");
+  await Promise.all([$("large-image"), ...large.querySelectorAll(".shake img")].map(i => i.decode().catch(() => {})));
+  if (!large.open) return;
+  shaking = sign.animate([
+    {transform: "none"},
+    {transform: "translateX(-.6%) rotate(-1.4deg)", offset: .15},
+    {transform: "translateX(.5%) rotate(1.2deg)", offset: .32},
+    {transform: "translateX(-.4%) rotate(-.8deg)", offset: .5},
+    {transform: "translateX(.25%) rotate(.5deg)", offset: .68},
+    {transform: "translateX(-.1%) rotate(-.2deg)", offset: .84},
+    {transform: "none"}
+  ], {duration: 800, delay: 300, easing: "ease-in-out"});
+}
 $("shrink").addEventListener("click", () => large.close());
 large.addEventListener("keydown", () => large.classList.remove("tapped"));
-large.addEventListener("close", () => { if (history.state?.enlarged) history.back(); });
+large.addEventListener("close", () => { shaking?.cancel(); if (history.state?.enlarged) history.back(); });
 addEventListener("popstate", () => {
   if (large.open) large.close();
   scrollTo({top: spot, behavior: "instant"});
