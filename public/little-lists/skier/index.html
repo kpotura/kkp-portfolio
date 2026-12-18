@@ -116,6 +116,8 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 @media (min-aspect-ratio:5/4){#large{--bar:0px}}
 .board img{background:url(/little-lists/skier/little-skiers-thumbnail.webp) 0 0/100% 100%}
 .board .section{border-radius:50%!important}
+/* hover tints the badge's colors but leaves its white parts white (color-burn keeps white as white) */
+@media (hover:hover){.board .section:hover{background:rgb(24 165 69/.22);mix-blend-mode:color-burn}}
 .board .zone{position:absolute;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media (hover:hover){.board .zone:hover{background:rgba(24,165,69,.09)}}
 .board button{position:absolute;min-height:0;padding:0;border:0;border-radius:8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
