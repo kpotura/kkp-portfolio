@@ -177,7 +177,6 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
     <button id="zoom" type="button" aria-haspopup="dialog" aria-label="Get packing: open the list to check items off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>Get packing</button>
   </div>
   <div class="checks">
-    <span id="hint">Check items off as you pack</span>
     <button id="clear-here" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="erase" d="M20 20H9.5L4 14.5a2 2 0 0 1 0-2.8l7.2-7.2a2 2 0 0 1 2.8 0l5.5 5.5a2 2 0 0 1 0 2.8L12.5 20M8 7.8l8.5 8.5"/><path class="undo" d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Clear all</span></button>
   </div>
   <div class="actions">
@@ -360,7 +359,7 @@ function showChecks(){
     $(id).classList.toggle("undoing", undo);
     $(id).querySelector("span").textContent = undo ? "Undo" : "Clear all";
   });
-  $("hint").hidden = $("hint-large").hidden = !!checked.size || undo;
+  $("hint-large").hidden = !!checked.size || undo;
 }
 function saveChecks(){
   document.cookie = `skier_checks=${[...checked].join(".")}; path=/little-lists/skier; max-age=${checked.size ? 31536000 : 0}; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
