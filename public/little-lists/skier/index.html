@@ -474,17 +474,17 @@ async function celebrate(){
     await play(kid, [{transform: at(kx, ky)}, {transform: at(kx, ky, 1, " scale(1.04,.9)")}], {duration: 220, easing: "ease-in-out"}).finished;
     play(smile, [{opacity: 0}, {opacity: 1}], {duration: 200});
     arms.forEach((arm, i) => play(arm, [{transform: "rotate(0)"}, {transform: `rotate(${i ? -125 : 125}deg)`}], {duration: 420, easing: "cubic-bezier(.3,1.5,.5,1)"}));
+    // 3. "Let's go!" pops up in front of the skier as it takes off
+    play($("letsgo"), [
+      {opacity: 0, transform: "translateY(-50%) scale(.3) rotate(-14deg)"},
+      {opacity: 1, transform: "translateY(-50%) scale(1.18) rotate(-6deg)", offset: .6},
+      {opacity: 1, transform: "translateY(-50%) scale(1) rotate(-4deg)"}
+    ], {duration: 700, delay: 180, easing: "cubic-bezier(.3,1.4,.5,1)"});
     await play(kid, [
       {transform: at(kx, ky, 1, " scale(1.04,.9)")},
       {transform: at(ax, ay, S, " rotate(-6deg)"), offset: .9},
       {transform: at(ax, ay + 6, S, " rotate(4deg)")}
     ], {duration: 680, easing: "cubic-bezier(.2,.8,.4,1)"}).finished;
-    // 3. "Let's go!" pops up in front of the skier
-    play($("letsgo"), [
-      {opacity: 0, transform: "translateY(-50%) scale(.3) rotate(-14deg)"},
-      {opacity: 1, transform: "translateY(-50%) scale(1.18) rotate(-6deg)", offset: .6},
-      {opacity: 1, transform: "translateY(-50%) scale(1) rotate(-4deg)"}
-    ], {duration: 700, easing: "cubic-bezier(.3,1.4,.5,1)"});
     await wait(380); // with the 70 ms hover above, the skier stays at the top about 450 ms
     await pullIn.finished; // already parked by now
     // 4. the skier drops behind the text and lands in the car
