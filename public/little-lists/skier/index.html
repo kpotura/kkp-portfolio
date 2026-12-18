@@ -182,7 +182,7 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
   <div class="actions">
     <div class="likes">
     <button id="like" type="button" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.1-8.5 11.2-8.5 11.2Z"/></svg></button>
-    <span id="count" role="status">0 likes</span>
+    <span id="count" role="status" aria-label="0 likes">0</span>
     </div>
     <div class="buttons">
     <button id="print" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5V3.5h10v5M7 17H5a2 2 0 0 1-2-2v-4.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-2M7 13.5h10v7H7z"/></svg>Print</button>
@@ -301,7 +301,8 @@ let visitor = store.get(ID_KEY);
 let liked = store.get(KEY) === "1", count = liked ? 1 : 0, taps = 0, queue = Promise.resolve();
 function draw(){
   $("like").setAttribute("aria-pressed", liked);
-  $("count").textContent = count.toLocaleString() + (count === 1 ? " like" : " likes");
+  $("count").textContent = count.toLocaleString(); // just the number; screen readers still hear "likes"
+  $("count").setAttribute("aria-label", count.toLocaleString() + (count === 1 ? " like" : " likes"));
 }
 // One request at a time, in tap order; an answer is shown only if no newer tap has happened.
 function sync(action){
