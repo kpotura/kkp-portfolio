@@ -411,10 +411,10 @@ function saveChecks(){
 // Clear all turns into Undo for 5 seconds, in case a little hand taps it by mistake.
 let cleared = null, undoTimer;
 function forgetUndo(){ clearTimeout(undoTimer); cleared = null; }
-// All packed: everything fades to white, the car from the Pack it up badge grows, drives off,
-// and "Let's go!" pops up. "Back to my list" (or Clear all, or closing) puts the list back.
+// All packed: everything fades to white, "Let's go!" pops up and the car from the
+// Pack it up badge drives across the bottom of the screen. "Back to my list" (or Clear all, or closing) puts the list back.
 const allPacked = () => items.every(i => checked.has(i.dataset.item));
-const party = $("party"), car = $("car"), CAR = [70, 310, 261, 430]; // where the car sits in the picture
+const party = $("party"), car = $("car");
 let partying = [];
 function endParty(){
   partying.forEach(a => a.cancel()); partying = [];
@@ -423,56 +423,41 @@ function endParty(){
 }
 async function celebrate(){
   endParty();
-  const board = large.querySelector(".board").getBoundingClientRect(), box = large.getBoundingClientRect();
-  const k = board.width / 1108, w0 = (CAR[2] - CAR[0]) * k;
-  const x0 = board.left - box.left + CAR[0] * k, y0 = board.top - box.top + CAR[1] * k;
-  const W = Math.min(box.width * .78, 560), s = W / w0, H = W * 128 / 204;
-  const xc = (box.width - W) / 2, yc = box.height * .5 - H - Math.min(40, box.height * .04);
-  car.style.width = w0 + "px";
+  const box = large.getBoundingClientRect();
+  // the car is drawn at its finished size and drives along the bottom, above "Back to my list"
+  const Wb = Math.min(box.width * .34, 190), yb = box.height - Wb * 128 / 204 - 112;
+  car.style.width = Wb + "px";
   party.hidden = false;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const play = (el, frames, opts) => { const a = el.animate(frames, {fill: "both", ...opts}); partying.push(a); return a; };
-  const at = (x, y, sc = s, extra = "") => `translate(${x}px,${y}px) scale(${sc})${extra}`;
+  const at = (x, y) => `translate(${x}px,${y}px)`;
   if (still) {
     play(party, [{opacity: 0}, {opacity: 1}], {duration: 200});
-    play(car, [{transform: at(xc, yc)}, {transform: at(xc, yc)}], {duration: 1});
+    play(car, [{transform: at((box.width - Wb) / 2, yb)}, {transform: at((box.width - Wb) / 2, yb)}], {duration: 1});
     play($("letsgo"), [{opacity: 0}, {opacity: 1}], {duration: 200});
     play($("again"), [{opacity: 0}, {opacity: 1}], {duration: 200});
     return;
   }
-  play(party, [{opacity: 0}, {opacity: 1}], {duration: 650, easing: "ease-out"});
+  play(car, [{transform: at(-Wb - 20, yb)}, {transform: at(-Wb - 20, yb)}], {duration: 1}); // waits off screen
   play($("letsgo"), [{opacity: 0}, {opacity: 0}], {duration: 1});
   play($("again"), [{opacity: 0}, {opacity: 0}], {duration: 1});
   try {
-    // grow from its spot in the badge to the middle of the screen
-    await play(car, [{transform: at(x0, y0, 1)}, {transform: at(x0, y0, 1), offset: .45}, {transform: at(xc, yc, s * 1.06), offset: .85}, {transform: at(xc, yc)}],
-      {duration: 1500, easing: "cubic-bezier(.3,.7,.4,1)"}).finished;
-    // rev: a little roll back with a bounce, then zoom off to the right
-    const off = box.width + 40;
-    car.classList.add("spin");
-    play(car, [
-      {transform: at(xc, yc)},
-      {transform: at(xc - W * .06, yc, s, " rotate(-1.5deg)"), offset: .2, easing: "ease-out"},
-      {transform: at(xc, yc - 6, s, " rotate(1deg)"), offset: .34},
-      {transform: at(xc + W * .2, yc, s), offset: .5, easing: "ease-in"},
-      {transform: at((xc + off) * .7, yc - 8, s), offset: .7},
-      {transform: at(off, yc, s)}
-    ], {duration: 1500});
-    await new Promise(res => setTimeout(res, 650));
+    // the list fades to white
+    await play(party, [{opacity: 0}, {opacity: 1}], {duration: 650, easing: "ease-out"}).finished;
+    // "Let's go!" pops up
     await play($("letsgo"), [
       {opacity: 0, transform: "translateY(-50%) scale(.3) rotate(-14deg)"},
       {opacity: 1, transform: "translateY(-50%) scale(1.18) rotate(-6deg)", offset: .6},
       {opacity: 1, transform: "translateY(-50%) scale(1) rotate(-4deg)"}
     ], {duration: 700, easing: "cubic-bezier(.3,1.4,.5,1)"}).finished;
-    // then it comes back for a lap along the bottom of the screen
-    const Wb = Math.min(box.width * .34, 190), sb = Wb / w0, yb = box.height - Wb * 128 / 204 - 112;
-    await new Promise(res => setTimeout(res, 250));
+    // the car drives across the bottom of the screen
+    car.classList.add("spin");
     const lap = play(car, [
-      {transform: at(-Wb - 20, yb, sb)},
-      {transform: at(box.width * .25 - Wb / 2, yb - 4, sb), offset: .25},
-      {transform: at(box.width * .5 - Wb / 2, yb, sb), offset: .5},
-      {transform: at(box.width * .75 - Wb / 2, yb - 4, sb), offset: .75},
-      {transform: at(box.width + 20, yb, sb)}
+      {transform: at(-Wb - 20, yb)},
+      {transform: at(box.width * .25 - Wb / 2, yb - 4), offset: .25},
+      {transform: at(box.width * .5 - Wb / 2, yb), offset: .5},
+      {transform: at(box.width * .75 - Wb / 2, yb - 4), offset: .75},
+      {transform: at(box.width + 20, yb)}
     ], {duration: 2800, easing: "linear"});
     play($("again"), [{opacity: 0, transform: "translate(-50%,12px)"}, {opacity: 1, transform: "translate(-50%,0)"}], {duration: 400, delay: 1400, easing: "ease-out"});
     await lap.finished;
