@@ -443,7 +443,7 @@ function saveChecks(){
 let cleared = null, undoTimer;
 function forgetUndo(){ clearTimeout(undoTimer); cleared = null; }
 // All packed: everything fades to white, "Let's go!" pops up and the car from the
-// Pack it up badge drives across the bottom of the screen. "Back to my list" (or Clear all, or closing) puts the list back.
+// Pack it up badge rolls in, then speeds up and zooms off the bottom of the screen. "Back to my list" (or Clear all, or closing) puts the list back.
 const allPacked = () => items.every(i => checked.has(i.dataset.item));
 const party = $("party"), car = $("car");
 let partying = [];
@@ -486,17 +486,30 @@ async function celebrate(){
       {opacity: 1, transform: "translateY(-50%) scale(1.18) rotate(-6deg)", offset: .6},
       {opacity: 1, transform: "translateY(-50%) scale(1) rotate(-4deg)"}
     ], {duration: 700, easing: "cubic-bezier(.3,1.4,.5,1)"}).finished;
-    // the car drives across the bottom of the screen
+    // the car rolls in at the left, rumbles for a moment, then pulls away slowly and zooms off the page
+    const x0 = Math.max(12, box.width * .06);
     car.classList.add("spin");
-    const lap = play(car, [
-      {transform: at(-Wb - 20, yb)},
-      {transform: at(box.width * .25 - Wb / 2, yb - 4), offset: .25},
-      {transform: at(box.width * .5 - Wb / 2, yb), offset: .5},
-      {transform: at(box.width * .75 - Wb / 2, yb - 4), offset: .75},
-      {transform: at(box.width + 20, yb)}
-    ], {duration: 2800, easing: "linear"});
-    play($("again"), [{opacity: 0, transform: "translate(-50%,12px)"}, {opacity: 1, transform: "translate(-50%,0)"}], {duration: 400, delay: 1400, easing: "ease-out"});
-    await lap.finished;
+    const wheels = () => car.getAnimations({subtree: true}).filter(a => a.animationName === "spin");
+    const rate = r => wheels().forEach(a => a.playbackRate = r);
+    rate(.6);
+    await play(car, [{transform: at(-Wb - 20, yb)}, {transform: at(x0, yb)}], {duration: 520, easing: "cubic-bezier(.2,.8,.3,1)"}).finished;
+    rate(.3);
+    await play(car, [
+      {transform: at(x0, yb)}, {transform: at(x0, yb - 1.5)}, {transform: at(x0, yb + .5)},
+      {transform: at(x0, yb - 1.5)}, {transform: at(x0, yb)}
+    ], {duration: 380}).finished;
+    // one smooth acceleration (ease-in), with the nose lifting a little as it takes off
+    const go = play(car, [{transform: at(x0, yb)}, {transform: at(box.width + 40, yb)}], {duration: 1600, easing: "cubic-bezier(.45,0,.8,.25)"});
+    play(car, [{rotate: "0deg"}, {rotate: "-3deg", offset: .35}, {rotate: "-1.5deg"}], {duration: 1600, easing: "ease-out"});
+    // the wheels spin faster as the car speeds up
+    const t0 = performance.now();
+    (function ramp(){
+      const t = Math.min(1, (performance.now() - t0) / 1600);
+      rate(.4 + 5 * t * t);
+      if (t < 1 && partying.includes(go)) requestAnimationFrame(ramp);
+    })();
+    play($("again"), [{opacity: 0, transform: "translate(-50%,12px)"}, {opacity: 1, transform: "translate(-50%,0)"}], {duration: 400, delay: 1100, easing: "ease-out"});
+    await go.finished;
     car.classList.remove("spin");
   } catch {} // cancelled
 }
