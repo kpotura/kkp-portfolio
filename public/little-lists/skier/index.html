@@ -431,10 +431,10 @@ async function celebrate(){
   // the car drives along the bottom, above "Back to my list"
   const Wb = Math.min(box.width * .34, 190), yb = box.height - Wb * 128 / 204 - 112;
   car.style.width = Wb + "px";
-  // line weight matches the illustration on this screen: its lines are 6 px on the 1108 px drawing
+  // line weight: the illustration's lines on this screen (6 px on the 1108 px drawing), plus 1 px
   car.querySelectorAll("path,rect,circle").forEach(el => {
     const own = el.closest("[stroke-width]").getAttribute("stroke-width"); // 7 for outlines, less for details
-    el.style.strokeWidth = (own / 7 * 6 * k).toFixed(2) + "px";
+    el.style.strokeWidth = (own / 7 * (6 * k + 1)).toFixed(2) + "px";
   });
   party.hidden = false;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
