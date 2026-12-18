@@ -156,11 +156,13 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 #again{position:absolute;left:50%;bottom:max(40px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;opacity:0}
 @media (prefers-reduced-motion:reduce){#large[open]{animation:none}}
 #printout{display:none}
-@page{size:portrait;margin:.4in}
+/* No page margin, so the browser has no room for its own date, title, URL and page-number lines; the .4in margin is padding instead. */
+@page{size:portrait;margin:0}
 @media print{
   html[data-print],html[data-print] body{background:#fff}
   html[data-print] body>:not(#printout),html[data-print]>:not(head,body),html[data-print] #printout>:not(.copy),html[data-print] .copy>:not(img,a){display:none!important}
-  html[data-print] #printout{display:grid;gap:.3in}
+  html[data-print] body{margin:0}
+  html[data-print] #printout{display:grid;gap:.3in;padding:.4in;box-sizing:border-box}
   html[data-print="4"] #printout{grid-template-columns:1fr 1fr}
   .copy{break-inside:avoid}
   /* The address tucks up into the blank strip at the bottom of the picture, so everything still fits one page. */
