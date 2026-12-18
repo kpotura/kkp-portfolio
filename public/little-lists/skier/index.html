@@ -105,11 +105,6 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 /* Backgrounds and no-pin marks, so browser extensions do not put a Save button on the print layouts. */
 .page i{position:relative;display:block;aspect-ratio:720/922;background:url(/little-lists/skier/little-skiers-thumbnail.webp) 0 0/100% 100%}
 .page i::after{content:"www.LittleLists.fun";color:rgb(11 11 11/.5);position:absolute;left:50%;top:98.5%;font-size:12px;font-style:normal;font-weight:400;line-height:1;white-space:nowrap;transform:translateX(-50%) scale(.4);transform-origin:50% 0}
-.page.four{position:relative;grid-template:1fr 1fr/1fr 1fr;gap:0;padding:0}
-.page.four i{place-self:center;width:calc(100% - 11px)}
-.page.four::before,.page.four::after{content:"";position:absolute;z-index:1}
-.page.four::before{left:50%;top:0;bottom:0;border-left:1px dashed #b3b3b3}
-.page.four::after{top:50%;left:0;right:0;border-top:1px dashed #b3b3b3}
 .page.four i::after{transform:translateX(-50%) scale(.18)}
 .preview{display:grid;place-items:center;margin-bottom:20px;padding:14px;background:#fdfdfd;border:1px solid var(--line);border-radius:18px}
 .preview img{display:block;width:auto;max-width:100%;height:min(300px,38vh,100vh - 270px);aspect-ratio:720/922}
@@ -159,20 +154,11 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 @media (prefers-reduced-motion:reduce){#large[open]{animation:none}}
 #printout{display:none}
 @page{size:portrait;margin:.4in}
-/* 4 per page: no page margin, so the page splits into four equal quarters that can be cut apart */
-@page quarters{size:portrait;margin:0}
 @media print{
   html[data-print],html[data-print] body{background:#fff}
   html[data-print] body>:not(#printout),html[data-print]>:not(head,body),html[data-print] #printout>:not(.copy),html[data-print] .copy>:not(img,a){display:none!important}
   html[data-print] #printout{display:grid;gap:.3in}
-  /* 4 per page: four equal quarters, each copy centred in its own, with dashed trim lines through the middle.
-     Cut on the lines and every sheet has the same margins, so they stack into a notepad. */
-  html[data-print="4"] #printout{page:quarters;position:relative;grid-template:1fr 1fr/1fr 1fr;gap:0;width:100vw;height:100vh;overflow:hidden}
-  html[data-print="4"] .copy{place-self:center;width:calc(100% - .9in)}
-  html[data-print="4"] .copy img{width:100%;height:auto}
-  html[data-print="4"] #printout::before,html[data-print="4"] #printout::after{content:"";position:absolute;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  html[data-print="4"] #printout::before{left:50%;top:0;bottom:0;border-left:1px dashed #9a9a9a}
-  html[data-print="4"] #printout::after{top:50%;left:0;right:0;border-top:1px dashed #9a9a9a}
+  html[data-print="4"] #printout{grid-template-columns:1fr 1fr}
   .copy{break-inside:avoid}
   /* The address tucks up into the blank strip at the bottom of the picture, so everything still fits one page. */
   .copy a{display:block;margin-top:-.1in;text-align:center;font-size:14pt;font-weight:400;line-height:1.2;color:rgb(11 11 11/.5);-webkit-print-color-adjust:exact;print-color-adjust:exact;text-decoration:none}
