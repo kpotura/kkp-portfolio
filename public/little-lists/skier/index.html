@@ -40,6 +40,8 @@ img{display:block;width:100%;height:auto}
 .thumb img{mix-blend-mode:multiply}
 .thumb{position:relative;cursor:zoom-in;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .sheet{position:relative}
+/* Same inner edge as the photos in the Polaroids, so the illustration sits in a visible frame */
+.sheet::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),inset 0 1px 6px rgba(0,0,0,.28)}
 /* For keyboards and screen readers; taps land on the picture, so it can still be pressed and held to save. */
 #zoom{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 26px;min-height:52px;border:0;background:var(--ink);color:#fff;font-size:1.05rem;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 2px 4px rgba(36,30,23,.18),0 10px 28px rgba(36,30,23,.28);transition:transform .15s}
 @media (hover:hover){#zoom:hover{transform:translate(-50%,-50%) scale(1.04)}}
