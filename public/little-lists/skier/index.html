@@ -145,6 +145,7 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 #clear,#shrink{z-index:3}
 #car{position:absolute;left:0;top:0;height:auto;aspect-ratio:204/128;overflow:visible;transform-origin:0 0;will-change:transform}
 #car .wheel{transform-box:fill-box;transform-origin:50% 50%}
+#party .puff{position:absolute;border-radius:50%;background:#d6d8da;pointer-events:none}
 #car *{vector-effect:non-scaling-stroke}
 #car.spin .wheel{animation:spin .4s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
@@ -429,12 +430,13 @@ function saveChecks(){
 let cleared = null, undoTimer;
 function forgetUndo(){ clearTimeout(undoTimer); cleared = null; }
 // All packed: everything fades to white, "Let's go!" pops up and the car from the
-// Pack it up badge rolls in, then speeds up and zooms off the bottom of the screen. "Back to my list" (or Clear all, or closing) puts the list back.
+// Pack it up badge rolls in, drives to the middle, peels out and zooms off. "Back to my list" (or Clear all, or closing) puts the list back.
 const allPacked = () => items.every(i => checked.has(i.dataset.item));
 const party = $("party"), car = $("car");
 let partying = [];
 function endParty(){
   partying.forEach(a => a.cancel()); partying = [];
+  party.querySelectorAll(".puff").forEach(p => p.remove());
   car.classList.remove("spin");
   party.hidden = true;
 }
@@ -484,17 +486,33 @@ async function celebrate(){
       {transform: at(x0, yb)}, {transform: at(x0, yb - 1.5)}, {transform: at(x0, yb + .5)},
       {transform: at(x0, yb - 1.5)}, {transform: at(x0, yb)}
     ], {duration: 380}).finished;
-    // one smooth acceleration (ease-in), with the nose lifting a little as it takes off
-    const go = play(car, [{transform: at(x0, yb)}, {transform: at(box.width + 40, yb)}], {duration: 1600, easing: "cubic-bezier(.45,0,.8,.25)"});
-    play(car, [{rotate: "0deg"}, {rotate: "-3deg", offset: .35}, {rotate: "-1.5deg"}], {duration: 1600, easing: "ease-out"});
-    // the wheels spin faster as the car speeds up
-    const t0 = performance.now();
-    (function ramp(){
-      const t = Math.min(1, (performance.now() - t0) / 1600);
-      rate(.4 + 5 * t * t);
-      if (t < 1 && partying.includes(go)) requestAnimationFrame(ramp);
-    })();
-    play($("again"), [{opacity: 0, transform: "translate(-50%,12px)"}, {opacity: 1, transform: "translate(-50%,0)"}], {duration: 400, delay: 1100, easing: "ease-out"});
+    // drive to the middle of the screen, picking up speed
+    const xm = (box.width - Wb) / 2, Hb = Wb * 128 / 204;
+    rate(1.4);
+    await play(car, [{transform: at(x0, yb)}, {transform: at(xm, yb)}], {duration: 1000, easing: "cubic-bezier(.45,0,.55,1)"}).finished;
+    // peel out: wheels spin up, nose lifts, the back end shimmies and tire smoke puffs out behind
+    rate(7);
+    play(car, [{rotate: "0deg"}, {rotate: "-5deg", offset: .5}, {rotate: "-4deg"}], {duration: 420, easing: "ease-out"});
+    const spin = play(car, [
+      {transform: at(xm, yb)}, {transform: at(xm - 3, yb + 1)}, {transform: at(xm + 2, yb)},
+      {transform: at(xm - 2, yb + 1)}, {transform: at(xm + 3, yb)}, {transform: at(xm, yb)}
+    ], {duration: 420});
+    for (let i = 0; i < 6; i++) {
+      const puff = document.createElement("i");
+      puff.className = "puff";
+      const d = Hb * (.32 + .06 * (i % 3));
+      Object.assign(puff.style, {width: d + "px", height: d + "px", left: (xm + Wb * .2 - d / 2) + "px", top: (yb + Hb * .82 - d / 2) + "px"});
+      party.append(puff);
+      play(puff, [
+        {opacity: .75, transform: "translate(0,0) scale(.35)"},
+        {opacity: 0, transform: `translate(${-Wb * (.35 + .1 * i)}px,${-Hb * (.15 + .05 * (i % 2))}px) scale(1.7)`}
+      ], {duration: 760, delay: i * 70, easing: "ease-out"});
+    }
+    await spin.finished;
+    // launch off the right edge
+    play(car, [{rotate: "-4deg"}, {rotate: "-1deg"}], {duration: 520, easing: "ease-out"});
+    const go = play(car, [{transform: at(xm, yb)}, {transform: at(box.width + 40, yb)}], {duration: 520, easing: "cubic-bezier(.5,0,.9,.6)"});
+    play($("again"), [{opacity: 0, transform: "translate(-50%,12px)"}, {opacity: 1, transform: "translate(-50%,0)"}], {duration: 400, delay: 250, easing: "ease-out"});
     await go.finished;
     car.classList.remove("spin");
   } catch {} // cancelled
