@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600&family=Reenie+Beanie&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3efe9;--paper:#fffdf9;--ink:#20211f;--muted:#66645e;--line:#d8d1c6;--accent:#FF383C;--accent-dark:#7d382d}
 *{box-sizing:border-box}
@@ -140,6 +140,12 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
 @media not all and (min-aspect-ratio:5/4){#hint-large{max-width:calc(100vw - 92px)}}
 #shrink{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:48px;padding:0;justify-content:center;background:var(--ink);border:0;color:#fff;box-shadow:0 4px 14px rgba(36,30,23,.25)}
 .tapped #shrink{outline:none}
+#party{position:absolute;inset:0;z-index:2;background:#fdfdfd;overflow:hidden}
+#party[hidden]{display:none}
+#clear,#shrink{z-index:3}
+#car{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform}
+#letsgo{position:absolute;left:0;right:0;top:50%;margin:0;transform:translateY(-50%);text-align:center;font-family:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;font-size:clamp(4rem,19vw,9.5rem);line-height:1;letter-spacing:.01em;color:#18a545;-webkit-text-stroke:.06em var(--ink);paint-order:stroke fill;text-shadow:.05em .06em 0 #a9d4f5;opacity:0}
+#again{position:absolute;left:50%;bottom:max(40px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;opacity:0}
 @media (prefers-reduced-motion:reduce){#large[open]{animation:none}}
 #printout{display:none}
 @page{size:portrait;margin:.4in}
@@ -269,6 +275,12 @@ dialog h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.6rem;
       <button type="button" role="checkbox" aria-checked="false" aria-label="Toots" data-item="toots" style="left:79.24%;top:83.51%;width:16.25%;height:13.18%"></button>
     </div>
   </div>
+  <!-- Shown once every item is checked: the list fades to white and the car drives off -->
+  <div id="party" hidden>
+    <img id="car" src="/little-lists/skier/car.webp" width="764" height="480" alt="">
+    <p id="letsgo" role="status">Let’s go!</p>
+    <button id="again" type="button">Back to my list</button>
+  </div>
   <p id="hint-large">Check items off as you pack</p>
   <button id="clear" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="erase" d="M20 20H9.5L4 14.5a2 2 0 0 1 0-2.8l7.2-7.2a2 2 0 0 1 2.8 0l5.5 5.5a2 2 0 0 1 0 2.8L12.5 20M8 7.8l8.5 8.5"/><path class="undo" d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Clear all</span></button>
   <button id="shrink" type="button" aria-label="Close the enlarged list" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -391,20 +403,84 @@ function saveChecks(){
 // Clear all turns into Undo for 8 seconds, in case a little hand taps it by mistake.
 let cleared = null, undoTimer;
 function forgetUndo(){ clearTimeout(undoTimer); cleared = null; }
+// All packed: everything fades to white, the car from the Pack it up badge grows, drives off,
+// and "Let's go!" pops up. "Back to my list" (or Clear all, or closing) puts the list back.
+const allPacked = () => items.every(i => checked.has(i.dataset.item));
+const party = $("party"), car = $("car"), CAR = [70, 310, 261, 430]; // where the car sits in the picture
+let partying = [];
+function endParty(){
+  partying.forEach(a => a.cancel()); partying = [];
+  party.hidden = true;
+}
+async function celebrate(){
+  endParty();
+  const board = large.querySelector(".board").getBoundingClientRect(), box = large.getBoundingClientRect();
+  const k = board.width / 1108, w0 = (CAR[2] - CAR[0]) * k;
+  const x0 = board.left - box.left + CAR[0] * k, y0 = board.top - box.top + CAR[1] * k;
+  const W = Math.min(box.width * .78, 560), s = W / w0, H = W * 480 / 764;
+  const xc = (box.width - W) / 2, yc = box.height * .5 - H - Math.min(40, box.height * .04);
+  car.style.width = w0 + "px";
+  party.hidden = false;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const play = (el, frames, opts) => { const a = el.animate(frames, {fill: "both", ...opts}); partying.push(a); return a; };
+  const at = (x, y, sc = s, extra = "") => `translate(${x}px,${y}px) scale(${sc})${extra}`;
+  if (still) {
+    play(party, [{opacity: 0}, {opacity: 1}], {duration: 200});
+    play(car, [{transform: at(xc, yc)}, {transform: at(xc, yc)}], {duration: 1});
+    play($("letsgo"), [{opacity: 0}, {opacity: 1}], {duration: 200});
+    play($("again"), [{opacity: 0}, {opacity: 1}], {duration: 200});
+    return;
+  }
+  play(party, [{opacity: 0}, {opacity: 1}], {duration: 650, easing: "ease-out"});
+  play($("letsgo"), [{opacity: 0}, {opacity: 0}], {duration: 1});
+  play($("again"), [{opacity: 0}, {opacity: 0}], {duration: 1});
+  try {
+    // grow from its spot in the badge to the middle of the screen
+    await play(car, [{transform: at(x0, y0, 1)}, {transform: at(x0, y0, 1), offset: .45}, {transform: at(xc, yc, s * 1.06), offset: .85}, {transform: at(xc, yc)}],
+      {duration: 1500, easing: "cubic-bezier(.3,.7,.4,1)"}).finished;
+    // rev: a little roll back with a bounce, then zoom off to the right
+    const off = box.width + 40;
+    play(car, [
+      {transform: at(xc, yc)},
+      {transform: at(xc - W * .06, yc, s, " rotate(-1.5deg)"), offset: .2, easing: "ease-out"},
+      {transform: at(xc, yc - 6, s, " rotate(1deg)"), offset: .34},
+      {transform: at(xc + W * .2, yc, s), offset: .5, easing: "ease-in"},
+      {transform: at((xc + off) * .7, yc - 8, s), offset: .7},
+      {transform: at(off, yc, s)}
+    ], {duration: 1500});
+    await new Promise(res => setTimeout(res, 650));
+    await play($("letsgo"), [
+      {opacity: 0, transform: "translateY(-50%) scale(.3) rotate(-14deg)"},
+      {opacity: 1, transform: "translateY(-50%) scale(1.18) rotate(-6deg)", offset: .6},
+      {opacity: 1, transform: "translateY(-50%) scale(1) rotate(-4deg)"}
+    ], {duration: 700, easing: "cubic-bezier(.3,1.4,.5,1)"}).finished;
+    play($("again"), [{opacity: 0, transform: "translate(-50%,12px)"}, {opacity: 1, transform: "translate(-50%,0)"}], {duration: 400, delay: 500, easing: "ease-out"});
+  } catch {} // cancelled
+}
+$("again").addEventListener("click", () => {
+  const a = party.animate([{opacity: 1}, {opacity: 0}], {duration: 350, fill: "both"});
+  a.finished.then(endParty, () => {});
+});
+large.addEventListener("close", endParty);
+
 function toggle(id){
+  const before = allPacked();
   forgetUndo();
   checked.delete(id) || checked.add(id);
   showChecks(); saveChecks();
+  if (!before && allPacked()) celebrate();
 }
 items.forEach(item => item.addEventListener("click", () => toggle(item.dataset.item)));
 large.querySelectorAll(".section").forEach(badge => badge.addEventListener("click", () => {
-  const ids = badge.dataset.items.split(" "), done = ids.every(id => checked.has(id));
+  const ids = badge.dataset.items.split(" "), done = ids.every(id => checked.has(id)), before = allPacked();
   forgetUndo();
   ids.forEach(id => done ? checked.delete(id) : checked.add(id));
   showChecks(); saveChecks();
+  if (!before && allPacked()) celebrate();
 }));
 large.querySelectorAll(".zone").forEach(zone => zone.addEventListener("click", () => toggle(zone.dataset.for)));
 function clearChecks(button){
+  endParty();
   if (cleared) { // Undo
     cleared.forEach(id => checked.add(id));
     forgetUndo();
