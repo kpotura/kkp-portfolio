@@ -1,5 +1,5 @@
 ---
-eyebrow: UX + Product Design Leadership · Denver
+eyebrow: Design Leader. Player/Coach. Driving Force.
 # Words between *asterisks* show in the accent color.
 headline: I turn *complex products* into experiences that make sense.
 buttons:
