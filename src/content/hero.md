@@ -24,5 +24,5 @@ manifesto:
   - Build with *creativity + logic.*
 ---
 
-I’m Kelley Poturalski, a UX and product design leader who leads from
-the front to help teams make better products—and better decisions.
+I’m Kelley Poturalski, a hands-on design leader helping teams build great
+products with AI-powered workflows and good old-school UX.
